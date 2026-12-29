@@ -1631,6 +1631,86 @@ window.BBL.CURRICULUM = {
         ]
       },
       {
+        "id": "module-5-deployment-safety/responsible-trusted-ai",
+        "module": "module-5-deployment-safety",
+        "title": "5.1 Responsible & Trusted AI Essentials",
+        "quizId": "genai/module-5-deployment-safety/responsible-trusted-ai",
+        "hasQuiz": true,
+        "minutes": 76,
+        "lessons": [
+          {
+            "slug": "why-responsible-ai-is-a-management-issue",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/why-responsible-ai-is-a-management-issue",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/why-responsible-ai-is-a-management-issue.html",
+            "label": "Why Responsible AI Is a Management Issue",
+            "minutes": 6
+          },
+          {
+            "slug": "responsible-vs-trustworthy-ai",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/responsible-vs-trustworthy-ai",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/responsible-vs-trustworthy-ai.html",
+            "label": "Responsible vs Trustworthy AI",
+            "minutes": 7
+          },
+          {
+            "slug": "five-questions-and-amazon-recruiting-case",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/five-questions-and-amazon-recruiting-case",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/five-questions-and-amazon-recruiting-case.html",
+            "label": "The Five Questions and the Amazon Recruiting Case",
+            "minutes": 6
+          },
+          {
+            "slug": "where-the-rules-stop",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/where-the-rules-stop",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/where-the-rules-stop.html",
+            "label": "Where the Rules Stop",
+            "minutes": 10
+          },
+          {
+            "slug": "governance-as-one-system",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/governance-as-one-system",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/governance-as-one-system.html",
+            "label": "Governance as One System",
+            "minutes": 6
+          },
+          {
+            "slug": "when-ai-acts-for-you",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/when-ai-acts-for-you",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/when-ai-acts-for-you.html",
+            "label": "When AI Acts for You",
+            "minutes": 8
+          },
+          {
+            "slug": "five-essential-controls-part-1",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/five-essential-controls-part-1",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/five-essential-controls-part-1.html",
+            "label": "The Five Essential Controls: Guardrails and Privacy",
+            "minutes": 7
+          },
+          {
+            "slug": "five-essential-controls-part-2",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/five-essential-controls-part-2",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/five-essential-controls-part-2.html",
+            "label": "The Five Essential Controls: Hallucination, Cost, and Documentation",
+            "minutes": 8
+          },
+          {
+            "slug": "one-page-system-record-and-vendor-evidence",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/one-page-system-record-and-vendor-evidence",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/one-page-system-record-and-vendor-evidence.html",
+            "label": "The One-Page System Record and Vendor Evidence",
+            "minutes": 9
+          },
+          {
+            "slug": "from-failure-to-action",
+            "hash": "module-5-deployment-safety/responsible-trusted-ai/from-failure-to-action",
+            "path": "module-5-deployment-safety/responsible-trusted-ai/from-failure-to-action.html",
+            "label": "From Failure to Action",
+            "minutes": 9
+          }
+        ]
+      },
+      {
         "id": "module-5-deployment-safety/serving-and-apis",
         "module": "module-5-deployment-safety",
         "title": "5.2 Model Serving & API Development",

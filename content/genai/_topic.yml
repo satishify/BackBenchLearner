@@ -73,8 +73,8 @@ modules:
     title: "Module 5 - Deployment, Optimisation & AI Safety"
     blurb: "Turning a prototype into something you can operate."
     chapters:
-      - id: production-rag-agents
-        title: "5.1 Production-Grade RAG & Agent Orchestration"
+      - id: responsible-trusted-ai
+        title: "5.1 Responsible & Trusted AI Essentials"
       - id: serving-and-apis
         title: "5.2 Model Serving & API Development"
       - id: responsible-genai

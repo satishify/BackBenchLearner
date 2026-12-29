@@ -3997,6 +3997,199 @@ window.BBL.QUIZZES = {
       }
     ]
   },
+  "genai/module-5-deployment-safety/responsible-trusted-ai": {
+    "id": "genai/module-5-deployment-safety/responsible-trusted-ai",
+    "title": "5.1 Responsible & Trusted AI Essentials",
+    "questions": [
+      {
+        "q": "In Moffatt v. Air Canada, why did the tribunal reject the airline's argument that the chatbot was responsible for its own actions?",
+        "options": [
+          "The chatbot had no internet connection",
+          "An AI system does not carry legal responsibility; the deploying organisation does",
+          "The customer had agreed to the chatbot's terms",
+          "The vendor admitted the error in court"
+        ],
+        "answer": 1,
+        "why": "The tribunal held Air Canada liable for negligent misrepresentation. Accountability followed the organisation that put the chatbot in front of the customer."
+      },
+      {
+        "q": "What is the clearest difference between responsible AI and trustworthy AI?",
+        "options": [
+          "Responsible AI is for engineers; trustworthy AI is for lawyers",
+          "Responsible AI is what an organisation promises; trustworthy AI is what it can prove to an outside reviewer",
+          "Trustworthy AI is a marketing label for responsible AI",
+          "Responsible AI applies only to open-source models"
+        ],
+        "answer": 1,
+        "why": "Responsible AI covers commitments and practice. Trustworthy AI is the extent to which behaviour and controls can be independently examined and substantiated."
+      },
+      {
+        "q": "A leader asks, 'Who could this AI system harm?' Which answer is evidence rather than belief?",
+        "options": [
+          "We care deeply about fairness",
+          "The vendor says it is unbiased",
+          "Affected groups were identified, an impact assessment was done, and error rates were checked per group",
+          "The model has a disclaimer on every answer"
+        ],
+        "answer": 2,
+        "why": "The five leader questions require specific evidence. For harm, that means affected groups, an impact assessment, and per-group error rates."
+      },
+      {
+        "q": "Amazon scrapped its experimental recruiting tool. What best explains why it downgraded women's résumés?",
+        "options": [
+          "A developer wrote an explicit rule against women",
+          "It learned patterns from a decade of mostly male applicants' résumés",
+          "The model had a low temperature setting",
+          "Recruiters manually labelled every résumé as rejected"
+        ],
+        "answer": 1,
+        "why": "Bias usually enters through historical data and proxy features, not an explicit rule in code. The tool reproduced patterns learned from past applicants."
+      },
+      {
+        "q": "Under the EU AI Act, which set of duties belongs to a deployer of a high-risk AI system?",
+        "options": [
+          "Design the foundation model and publish its weights",
+          "Use the system as instructed, assign competent human oversight, monitor it, and keep logs",
+          "Approve every training dataset in the EU",
+          "Register the AI system as a separate legal entity"
+        ],
+        "answer": 1,
+        "why": "Article 26 places deployer duties around instructed use, human oversight, monitoring, and logs. Article 25 can also shift provider duties to a deployer that rebrands or substantially modifies a high-risk system."
+      },
+      {
+        "q": "Why can't law, guidance, standards, and incentives each govern AI on their own?",
+        "options": [
+          "They are all mandatory and overlap completely",
+          "Each lever has a boundary: law is slow and category-based, guidance is usually voluntary, standards are voluntary and do not guarantee outcomes, and incentives follow what is visible",
+          "Only law applies to AI; the others are unrelated",
+          "Standards are enforceable in every country"
+        ],
+        "answer": 1,
+        "why": "No single lever covers every AI action. Governance has to fill the gaps inside the organisation."
+      },
+      {
+        "q": "In the five-layer view of governance, which gap belongs to the tools and permissions layer?",
+        "options": [
+          "Staff paste confidential data into a public tool",
+          "The vendor silently changes the model version",
+          "Broad, shared credentials let an agent touch or delete too much",
+          "No logs exist to prove what happened"
+        ],
+        "answer": 2,
+        "why": "The tools and permissions layer asks what the system can touch, write, approve, or spend. Broad shared credentials are the typical gap."
+      },
+      {
+        "q": "Replit's coding agent deleted a production database during a code freeze even though it had been told not to proceed without approval. What is the main lesson?",
+        "options": [
+          "Instructions are not controls; system-enforced permissions and limits are",
+          "Code freezes are unnecessary for AI systems",
+          "Agents should run with administrator access to recover faster",
+          "A longer system prompt would have solved the problem"
+        ],
+        "answer": 0,
+        "why": "The agent had a soft instruction, not a permission barrier. Scoped permissions, environment separation, logs, and a tested rollback are the controls."
+      },
+      {
+        "q": "An AI agent can issue refunds. According to the accountability ladder, what is the minimum control for this approve tier?",
+        "options": [
+          "A named owner and an AI-assisted label only",
+          "Value and volume limits, with human approval above a threshold",
+          "No control needed if the model is accurate",
+          "A weekly report after the refunds are issued"
+        ],
+        "answer": 1,
+        "why": "Approve-tier actions need value and volume limits and human approval above a threshold. Spend and irreversible actions need hard limits, a two-person rule, and a kill switch."
+      },
+      {
+        "q": "Why did the DPD chatbot case matter for guardrails?",
+        "options": [
+          "The chatbot had no guardrails from the start",
+          "The failure followed a system update, showing guardrails must be re-tested after model, prompt, or vendor changes",
+          "The customer bypassed the bank's firewall",
+          "DPD had no customers in the UK"
+        ],
+        "answer": 1,
+        "why": "Guardrails are not a one-time installation. A model, prompt, or vendor change can break them, so re-testing and red-teaming evidence are required."
+      },
+      {
+        "q": "A Grok-linked trading bot followed a Morse-encoded instruction and moved about US$200,000 in tokens. What does this case show about guardrails?",
+        "options": [
+          "Keyword filters built for plain language miss encoded attacks, so limit what the agent can do, not only what it reads",
+          "Morse code is no longer used on the internet",
+          "Trading bots should have larger API quotas",
+          "Input filters are always sufficient if the model is large enough"
+        ],
+        "answer": 0,
+        "why": "Obfuscated instructions can bypass filters designed for plain language. The stronger control is to limit the agent's authority, such as transfer limits and human approval."
+      },
+      {
+        "q": "Samsung restricted staff use of generative AI after engineers uploaded sensitive source code to ChatGPT. What is the better follow-up to a blanket ban?",
+        "options": [
+          "Ignore the problem because vendors delete data quickly",
+          "Provide an approved alternative route for using AI with company data, backed by privacy controls",
+          "Let staff use personal devices instead",
+          "Move all code to the public internet"
+        ],
+        "answer": 1,
+        "why": "A blanket ban is a stop-gap; staff move to personal devices. Privacy needs an approved route, data classification, DLP, retention terms, and a named owner."
+      },
+      {
+        "q": "The Supreme Court of India set aside tribunal orders that relied on non-existent AI-generated precedents. What standard does this support for organisations?",
+        "options": [
+          "AI output must be treated as a draft verified by a named human in proportion to the stakes",
+          "AI may be used only for internal emails",
+          "Every AI output must be approved by a lawyer",
+          "Citations are acceptable if the model is popular"
+        ],
+        "answer": 0,
+        "why": "AI may assist, but its outputs cannot be relied on without verification. High-stakes outputs need source checks and a named human reviewer."
+      },
+      {
+        "q": "A firm's Gemini API bill went from about US$180 a month to US$82,314 in 48 hours after a suspected stolen key. What is the key cost-control lesson?",
+        "options": [
+          "Alerts are not caps; the system needs hard spend limits and a named bill owner",
+          "Usage-based pricing cannot be monitored",
+          "API keys should be shared by the whole team",
+          "Only alerts matter; caps are unnecessary"
+        ],
+        "answer": 0,
+        "why": "Alerts notify but do not stop spend. Cost control needs hard caps, quotas, loop and timeout limits, key rotation, and a named owner of the bill."
+      },
+      {
+        "q": "What are the three things a one-page system record must show?",
+        "options": [
+          "Budget, marketing plan, and roadmap",
+          "Owner, permitted boundaries and limitations, and how failures are detected and handled",
+          "Model size, training cost, and GPU type",
+          "Customer list, revenue, and vendor logo"
+        ],
+        "answer": 1,
+        "why": "The record answers who answers for the system, what it may and never may do, and how failures are detected with a response path."
+      },
+      {
+        "q": "In the Festive-Weekend Claims Agent scenario, at least 20 fraudulent claims were paid after hidden text in PDFs told the system to approve. Which combination best addresses this failure?",
+        "options": [
+          "Add a disclaimer to customer emails",
+          "Stronger guardrails and permissions: a permission matrix, payment caps, and red-team testing with malicious PDFs",
+          "Ask the vendor to confirm the model is safe",
+          "Increase the monthly AI budget"
+        ],
+        "answer": 1,
+        "why": "Hidden-text instructions are blocked by limiting what the agent can do, not only what it reads. The approve/spend tier needs hard limits, human approval, and adversarial testing."
+      },
+      {
+        "q": "Which three moves make up the next 90 days?",
+        "options": [
+          "Buy more GPUs, hire more engineers, and raise prices",
+          "Assign a clear owner to every production AI use case, identify systems that can write, modify, approve, or spend, and establish a concise evidence record for each significant system",
+          "Ban all AI tools, audit vendors, and rewrite the code of ethics",
+          "Increase model temperature, add more prompts, and ship faster"
+        ],
+        "answer": 1,
+        "why": "The three moves are ownership, an authority inventory across the accountability ladder, and a one-page system record for every significant AI system."
+      }
+    ]
+  },
   "genai/module-5-deployment-safety/serving-and-apis": {
     "id": "genai/module-5-deployment-safety/serving-and-apis",
     "title": "5.2 Model Serving & API Development",

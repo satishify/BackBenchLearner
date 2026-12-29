@@ -215,6 +215,17 @@
   <url><loc>https://backbenchlearner.com/genai/module-4-multimodal-agentic/langchain-langgraph/production-failures-and-safe-recovery.html</loc></url>
   <url><loc>https://backbenchlearner.com/genai/module-4-multimodal-agentic/langchain-langgraph/tracing-middleware-and-takeaways.html</loc></url>
   <url><loc>https://backbenchlearner.com/quiz.html?t=genai&amp;c=module-4-multimodal-agentic/langchain-langgraph</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/why-responsible-ai-is-a-management-issue.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/responsible-vs-trustworthy-ai.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/five-questions-and-amazon-recruiting-case.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/where-the-rules-stop.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/governance-as-one-system.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/when-ai-acts-for-you.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/five-essential-controls-part-1.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/five-essential-controls-part-2.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/one-page-system-record-and-vendor-evidence.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/from-failure-to-action.html</loc></url>
+  <url><loc>https://backbenchlearner.com/quiz.html?t=genai&amp;c=module-5-deployment-safety/responsible-trusted-ai</loc></url>
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/apis-for-models.html</loc></url>
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/basic-python-for-experimentation.html</loc></url>
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/workflow-automation-concepts.html</loc></url>
