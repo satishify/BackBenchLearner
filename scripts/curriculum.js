@@ -1887,17 +1887,80 @@ window.BBL.CURRICULUM = {
       {
         "id": "module-5-deployment-safety/capstone",
         "module": "module-5-deployment-safety",
-        "title": "5.4 Industry Capstone Project",
+        "title": "5.4 Wiring the Agentic Stack: MCP & Orchestration",
         "quizId": "genai/module-5-deployment-safety/capstone",
         "hasQuiz": true,
-        "minutes": 3,
+        "minutes": 80,
         "lessons": [
           {
-            "slug": "end-to-end-ai-agent-use-case",
-            "hash": "module-5-deployment-safety/capstone/end-to-end-ai-agent-use-case",
-            "path": "module-5-deployment-safety/capstone/end-to-end-ai-agent-use-case.html",
-            "label": "Capstone: One Complete Use Case (All Concepts Together)",
-            "minutes": 3
+            "slug": "why-standardise-mcp",
+            "hash": "module-5-deployment-safety/capstone/why-standardise-mcp",
+            "path": "module-5-deployment-safety/capstone/why-standardise-mcp.html",
+            "label": "Why Standardise? From Tool Calls to MCP",
+            "minutes": 8
+          },
+          {
+            "slug": "mcp-architecture-and-primitives",
+            "hash": "module-5-deployment-safety/capstone/mcp-architecture-and-primitives",
+            "path": "module-5-deployment-safety/capstone/mcp-architecture-and-primitives.html",
+            "label": "MCP Architecture: Hosts, Clients, Servers and Primitives",
+            "minutes": 8
+          },
+          {
+            "slug": "tool-call-and-stateless-spec",
+            "hash": "module-5-deployment-safety/capstone/tool-call-and-stateless-spec",
+            "path": "module-5-deployment-safety/capstone/tool-call-and-stateless-spec.html",
+            "label": "A Tool Call End to End and the Stateless Spec",
+            "minutes": 9
+          },
+          {
+            "slug": "mcp-security-and-authorization",
+            "hash": "module-5-deployment-safety/capstone/mcp-security-and-authorization",
+            "path": "module-5-deployment-safety/capstone/mcp-security-and-authorization.html",
+            "label": "MCP Security: Untrusted Tools, Poisoned Results and Scoped Access",
+            "minutes": 7
+          },
+          {
+            "slug": "designing-mcp-servers",
+            "hash": "module-5-deployment-safety/capstone/designing-mcp-servers",
+            "path": "module-5-deployment-safety/capstone/designing-mcp-servers.html",
+            "label": "Designing MCP Servers: Better Tools, Descriptions and Tests",
+            "minutes": 8
+          },
+          {
+            "slug": "orchestration-fundamentals-and-patterns",
+            "hash": "module-5-deployment-safety/capstone/orchestration-fundamentals-and-patterns",
+            "path": "module-5-deployment-safety/capstone/orchestration-fundamentals-and-patterns.html",
+            "label": "Orchestration: Control Flow, State and Eight Patterns",
+            "minutes": 9
+          },
+          {
+            "slug": "choosing-an-orchestration-framework",
+            "hash": "module-5-deployment-safety/capstone/choosing-an-orchestration-framework",
+            "path": "module-5-deployment-safety/capstone/choosing-an-orchestration-framework.html",
+            "label": "Choosing an Orchestration Framework",
+            "minutes": 8
+          },
+          {
+            "slug": "mcp-a2a-reference-architecture",
+            "hash": "module-5-deployment-safety/capstone/mcp-a2a-reference-architecture",
+            "path": "module-5-deployment-safety/capstone/mcp-a2a-reference-architecture.html",
+            "label": "The System: MCP, A2A and the Reference Architecture",
+            "minutes": 7
+          },
+          {
+            "slug": "defence-in-depth-tracing-and-evaluation",
+            "hash": "module-5-deployment-safety/capstone/defence-in-depth-tracing-and-evaluation",
+            "path": "module-5-deployment-safety/capstone/defence-in-depth-tracing-and-evaluation.html",
+            "label": "Operating the System: Defence in Depth, Tracing and Evaluation",
+            "minutes": 7
+          },
+          {
+            "slug": "capstone-production-readiness",
+            "hash": "module-5-deployment-safety/capstone/capstone-production-readiness",
+            "path": "module-5-deployment-safety/capstone/capstone-production-readiness.html",
+            "label": "Capstone: Ship the Support-Ops Assistant Safely",
+            "minutes": 9
           }
         ]
       }

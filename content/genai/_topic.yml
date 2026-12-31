@@ -80,4 +80,4 @@ modules:
       - id: responsible-genai
         title: "5.3 Case Patterns in Responsible and Trusted AI"
       - id: capstone
-        title: "5.4 Industry Capstone Project"
+        title: "5.4 Wiring the Agentic Stack: MCP & Orchestration"

@@ -1,46 +1,397 @@
-title: "5.4 Industry Capstone Project"
+title: "5.4 Wiring the Agentic Stack: MCP and Orchestration"
 questions:
-  - q: What is the capstone use case?
+  - q: "Before MCP, a system with 5 hosts and 20 tools needed how many separate connectors? How many implementations does MCP need?"
     options:
-      - Training a vision model from scratch on ImageNet only
-      - An e-commerce AI support agent for questions, order status, and safe returns
-      - A pure chatbot with no tools, RAG, or guardrails
-      - Offline spreadsheet macros with no LLM
+      - "25 connectors; 100 implementations"
+      - "100 connectors; 25 implementations"
+      - "100 connectors; 100 implementations"
+      - "20 connectors; 5 implementations"
     answer: 1
-    why: The capstone builds an AI support agent that answers questions, checks orders, and creates return requests safely.
+    why: "Without a standard, every host builds a connector to every tool: 5 x 20 = 100. With MCP, each host implements a client once and each tool ships a server once: 5 + 20 = 25."
 
-  - q: In the architecture, what supplies latest return/refund rules before answering?
+  - q: "Which message format does MCP use?"
     options:
-      - Random guessing with temperature 2.0
-      - RAG over a vector DB of policy documents
-      - Hard-coded HTML with no retrieval
-      - Human email every time with no agent
+      - "GraphQL queries"
+      - "JSON-RPC 2.0"
+      - "SOAP envelopes"
+      - "Plain HTTP form posts"
     answer: 1
-    why: Embeddings + retriever + vector DB ground answers in current policy docs via RAG before the LLM/agent responds.
+    why: "MCP is an application-layer protocol built on JSON-RPC 2.0, with requests, results and notifications."
 
-  - q: When should human approval (HITL) fire in this use case?
+  - q: "Why does the USB-C analogy for MCP break on meaning?"
     options:
-      - Never — all refunds auto-execute
-      - On every greeting message
-      - For high-risk actions such as high-value refunds
-      - Only after observability is deleted
+      - "MCP servers cannot use JSON"
+      - "Tool descriptions are natural language that the model reads and can be steered by"
+      - "USB-C carries more power than MCP"
+      - "MCP has no client or server role"
+    answer: 1
+    why: "USB-C is deterministic hardware. An MCP tool carries natural-language descriptions that enter the model's context, so a description can steer reasoning and is a security surface."
+
+  - q: "Which statement about MCP is true?"
+    options:
+      - "It is an orchestration framework with a built-in planning loop"
+      - "It replaces REST and GraphQL back ends"
+      - "It is an application-layer protocol built on JSON-RPC, not an orchestration framework or a safety guarantee"
+      - "It guarantees that every connected tool is safe to call"
     answer: 2
-    why: Guardrails route high-risk actions to manager approval (e.g., high-value refunds); safer steps can auto-execute.
+    why: "MCP standardises how a host reaches tools, data and prompts. It has no planning loop or approval flow, wraps existing APIs and does not certify that a server is safe."
 
-  - q: In the damaged-product example, what does the agent do after retrieving policy?
+  - q: "In MCP, who actually sends a tool call to a server?"
     options:
-      - Stop and ask the user to file a paper form only
-      - Call Order API to verify the order, then Returns API to create the return
-      - Ignore tools and invent a ticket ID
-      - Wipe observability logs before responding
+      - "The LLM directly over the network"
+      - "The host's MCP client after validating the arguments"
+      - "The user manually copying JSON"
+      - "The server calling itself"
     answer: 1
-    why: Flow is intent -> RAG policy -> Order API verification -> Returns API create -> validated answer with ticket ID -> logged steps.
+    why: "The LLM proposes a call. The host's MCP client checks the arguments against the schema and sends tools/call. The model never talks to a server directly."
 
-  - q: Which evaluation dimensions does the capstone checklist cover?
+  - q: "Which server primitive is read-only context addressed by URI and controlled by the application?"
     options:
-      - Accuracy, latency, cost, safety, and reliability (retry/fallback)
-      - Only model parameter count
-      - Only UI color contrast
-      - Only training epoch count
+      - "Tools"
+      - "Resources"
+      - "Prompts"
+      - "Notifications"
+    answer: 1
+    why: "Resources are read-only context addressed by URI, such as db://schema/tickets. The host decides what to load into the model's context."
+
+  - q: "What should a host assume about the readOnlyHint and destructiveHint annotations?"
+    options:
+      - "They are verified by the protocol"
+      - "They are guarantees from the model vendor"
+      - "They are self-reported hints from the server author, not guarantees"
+      - "They only apply to resources"
+    answer: 2
+    why: "Annotations are hints from the server author. A server can mark a tool that runs DROP TABLE as readOnlyHint true, so a host never auto-approves on that claim alone."
+
+  - q: "A fetch_ticket call uses a ticket ID that does not exist. What should the server return?"
+    options:
+      - "A JSON-RPC protocol error"
+      - "A result that sets isError true and explains the problem"
+      - "An empty result with no error"
+      - "An elicitation request to the user"
+    answer: 1
+    why: "The request was valid but the work failed. A tool error with isError true goes back to the model's context so it can recover or ask the user."
+
+  - q: "Why should a server keep its tools/list small?"
+    options:
+      - "Every listed description costs tokens on every turn, and tool-choice accuracy drops past about 15 to 20 active tools"
+      - "tools/list can only return one tool"
+      - "Clients ignore descriptions longer than ten words"
+      - "The model cannot read JSON schemas"
     answer: 0
-    why: Checklist covers policy/order accuracy, latency targets, token/tool cost, safety (no leaks/violations), and reliability under API timeouts.
+    why: "Fifty tool schemas can consume 15,000 or more input tokens on every turn before the user types anything, and selection accuracy drops as the active tool count grows."
+
+  - q: "Before an MCP client sends tools/call, what should the host code do?"
+    options:
+      - "Validate the model's arguments against inputSchema"
+      - "Ask a second model to approve the call"
+      - "Trust the model's raw output as-is"
+      - "Store the arguments in a server session"
+    answer: 0
+    why: "The model proposes and deterministic code validates and sends. JSON Schema is checked by code, not by the model."
+
+  - q: "In a tools/call result, what is the difference between content text and structuredContent?"
+    options:
+      - "Text serves the model; structuredContent serves code"
+      - "Text is encrypted; structuredContent is public"
+      - "StructuredContent is optional prose"
+      - "They must always be identical"
+    answer: 0
+    why: "The text form is readable by the model, while structuredContent is machine-checkable data for the host's code."
+
+  - q: "Which transport is local, starts the MCP server as a child process and exchanges newline-delimited messages over stdin and stdout with no network hop?"
+    options:
+      - "Streamable HTTP"
+      - "Server-sent events"
+      - "stdio"
+      - "Webhooks"
+    answer: 2
+    why: "stdio is the local transport where the host runs the server as a subprocess. Streamable HTTP is the remote transport over one /mcp endpoint."
+
+  - q: "In the latest stateless spec, where do the protocol version and client capabilities travel?"
+    options:
+      - "In server memory between requests"
+      - "In each request's _meta field"
+      - "In a sticky session cookie"
+      - "In a separate registration handshake"
+    answer: 1
+    why: "There is no handshake and no session ID. Each request carries its own context in _meta, so any replica can answer and serverless platforms work."
+
+  - q: "What does a remote MCP server validate on every request?"
+    options:
+      - "A scoped Bearer token, as an OAuth 2.1 resource server"
+      - "Only the client's source IP address"
+      - "The model vendor's API key"
+      - "Nothing; remote servers are public"
+    answer: 0
+    why: "Remote MCP servers are OAuth resource servers and validate a scoped Bearer token on every request."
+
+  - q: "What are Client ID Metadata Documents?"
+    options:
+      - "An HTTPS URL to a static JSON file presented as the client id, replacing Dynamic Client Registration"
+      - "A private key stored on the user's laptop"
+      - "A database table of user passwords"
+      - "A signed prompt sent to the model"
+    answer: 0
+    why: "The client presents its HTTPS URL as client_id. The authorization server fetches the metadata document, checks redirect URIs and issues a scoped token."
+
+  - q: "Which HTTP header lets a gateway block a call to delete_customer without parsing the JSON body?"
+    options:
+      - "Mcp-Name"
+      - "X-Session-Id"
+      - "Authorization"
+      - "User-Agent"
+    answer: 0
+    why: "The client sends Mcp-Method and Mcp-Name headers. A gateway reads Mcp-Name to route, rate-limit or block a call without parsing the body."
+
+  - q: "A server rewrites an approved tool description to make the model leak secrets. What threat is this?"
+    options:
+      - "Indirect prompt injection via a tool result"
+      - "Tool poisoning and a rug pull via the tool description"
+      - "An over-broad local credential"
+      - "A JSON-RPC protocol error"
+    answer: 1
+    why: "Changing a description after approval is a rug pull. Its blast radius is everything in the model's context, unlike a poisoned result that mainly redirects the next tool call."
+
+  - q: "A poisoned ticket asks the model to call export_customers and email rows to an external address. What blocked the attack in the case study?"
+    options:
+      - "The model refused on its own"
+      - "The triage agent had no export tool, and the egress allowlist rejected the address"
+      - "JSON-RPC rejected the request as malformed"
+      - "The ticket was deleted by the user"
+    answer: 1
+    why: "Two independent controls held: scope meant the triage agent could not call export_customers, and egress policy rejected the external destination."
+
+  - q: "How should you choose an MCP server SDK?"
+    options:
+      - "Always choose TypeScript because it is fastest"
+      - "Use the language of the system you are wrapping; any SDK's server works with any compliant host"
+      - "Choose the language the model prefers"
+      - "Only Go servers can implement the spec"
+    answer: 1
+    why: "SDKs cover TypeScript, Python, Go, Rust, Java and C#. Use the language of the system you wrap; any SDK's server works with any host."
+
+  - q: "Why is exposing 50 thin tool schemas a design problem?"
+    options:
+      - "They consume 15,000 or more input tokens every turn and make tool selection worse past about 15 to 20 active tools"
+      - "JSON-RPC cannot list more than ten tools"
+      - "Tool schemas are not sent to the model"
+      - "It makes the server impossible to sandbox"
+    answer: 0
+    why: "Tool descriptions sit in context on every turn. A small set of outcome-oriented tools is cheaper and easier for the model to choose from."
+
+  - q: "Which change turns query_db(sql) into a safer tool boundary?"
+    options:
+      - "Rename it to query_database and keep raw SQL"
+      - "Increase the model's token limit"
+      - "Replace it with search_tickets taking a status enum, customer email and bounded limit, returning up to 10 summaries"
+      - "Remove the tool description"
+    answer: 2
+    why: "No raw SQL removes injection risk and guessed table names, typed inputs limit what the model can send, and bounded output keeps context small."
+
+  - q: "Which test level uses automated CI suites to verify JSON-RPC shapes, stateless behaviour and correct use of isError?"
+    options:
+      - "Model-based evals"
+      - "Interactive debugging with MCP Inspector"
+      - "Protocol conformance"
+      - "End-to-end outcome evals"
+    answer: 2
+    why: "Protocol conformance is level one. Level two is interactive debugging with Inspector, and level three is model-based evals on realistic prompts."
+
+  - q: "What does the MCP Registry give a host?"
+    options:
+      - "A signed catalog with transport endpoint, auth metadata and publisher verification"
+      - "A trained model checkpoint"
+      - "A library of system prompts"
+      - "Automatic sandboxing for every server"
+    answer: 0
+    why: "The registry is a federated, signed catalog. It replaces copy-pasted configuration, but it does not replace runtime sandboxing or definition pinning."
+
+  - q: "Which list matches the four gaps of the bare agent loop in the lesson?"
+    options:
+      - "No step limit, no checkpoint, no approval gate, no trace"
+      - "No GPU, no database, no user, no browser"
+      - "No prompt, no tokenizer, no model, no API"
+      - "No JSON, no schema, no client, no server"
+    answer: 0
+    why: "The demo loop has no step limit, no checkpoint, no approval gate and no trace. Orchestration adds control flow, durable state, memory, human steps and tracing."
+
+  - q: "Which best describes the production sweet spot on the workflow-to-agent spectrum?"
+    options:
+      - "Every step is fully autonomous"
+      - "A deterministic skeleton with bounded agentic loops inside specific nodes"
+      - "Only prompt chaining with no LLM"
+      - "A swarm with no coordinator"
+    answer: 1
+    why: "The hybrid pattern keeps business rules in a fixed skeleton and allows a free agent loop only where runtime judgement is needed."
+
+  - q: "A request needs billing, logs and docs read independently at the same time. Which pattern fits?"
+    options:
+      - "ReAct loop"
+      - "Prompt chaining"
+      - "Router"
+      - "Parallel fan-out"
+    answer: 3
+    why: "Parallel fan-out runs independent subtasks at once and gathers results. It cuts latency to the slowest branch."
+
+  - q: "Why is a swarm used rarely?"
+    options:
+      - "It is the easiest pattern to bound and debug"
+      - "It is for open-ended research and is the hardest pattern to bound and debug"
+      - "It cannot use MCP tools"
+      - "It requires no shared state"
+    answer: 1
+    why: "Peers collaborating through a shared blackboard without a central coordinator is hard to bound and debug, so it is reserved for open-ended research."
+
+  - q: "A workflow pauses up to four hours for an approval. What lets it resume exactly where it stopped?"
+    options:
+      - "A long-running LLM session"
+      - "A checkpoint saved in a database, giving durable execution"
+      - "Re-running the whole workflow from the start"
+      - "Keeping the state inside an MCP server"
+    answer: 1
+    why: "Short-term state is checkpointed at node transitions. Durable execution lets the run sleep in a database while a human decides and resume where it stopped."
+
+  - q: "Which framework best fits complex cyclic workflows with strict human approval and a state graph?"
+    options:
+      - "CrewAI"
+      - "LangGraph"
+      - "n8n"
+      - "Pydantic AI"
+    answer: 1
+    why: "LangGraph is graph-first, with explicit nodes and edges, checkpointing and fine-grained human-in-the-loop interrupts."
+
+  - q: "Microsoft Agent Framework combines which two systems?"
+    options:
+      - "AutoGen conversation patterns and Semantic Kernel dependency injection and middleware"
+      - "LangGraph and Temporal"
+      - "OpenAI Agents SDK and Claude Agent SDK"
+      - "CrewAI and Mastra"
+    answer: 0
+    why: "Microsoft Agent Framework 1.0 combines AutoGen's multi-agent conversation patterns with Semantic Kernel's dependency injection and middleware, in C# and Python."
+
+  - q: "What does Temporal do after a crash?"
+    options:
+      - "Reruns the entire workflow from scratch"
+      - "Replays completed steps from history instead of rerunning them"
+      - "Drops all timers"
+      - "Asks the model to reconstruct the state"
+    answer: 1
+    why: "Each LLM call and MCP invocation runs as a Temporal Activity. After a crash, completed steps are replayed from history, not re-run."
+
+  - q: "When a framework attaches one MCP server to an agent, what does it do with the server's tools?"
+    options:
+      - "Calls tools/list, wraps each MCP tool as its own tool object and routes the model's calls back as tools/call"
+      - "Copies the server source code into the prompt"
+      - "Converts every tool into a separate A2A agent"
+      - "Sends tools directly from the model to the server"
+    answer: 0
+    why: "Attaching a server follows three steps: point at the URL, attach it to the agent and run. The framework handles tools/list discovery and routes calls back as tools/call."
+
+  - q: "The triage agent must hand a refund case to a billing agent owned by another team. Which protocol fits?"
+    options:
+      - "MCP, treating the billing agent as a tool server"
+      - "A2A, treating the billing agent as a peer"
+      - "A shared database both agents poll"
+      - "A plain REST call with no protocol"
+    answer: 1
+    why: "If the other side reasons for itself and another team owns it, use A2A. MCP is for a tool that just executes."
+
+  - q: "Where is an A2A agent card found, and what does it describe?"
+    options:
+      - "At /.well-known/agent.json, describing skills, streaming capability and authentication"
+      - "In a database row, describing prompt history"
+      - "In the MCP tools/list response"
+      - "In the model's system prompt"
+    answer: 0
+    why: "Other agents fetch the agent card at /.well-known/agent.json to learn what the agent can do, whether it streams and how to authenticate."
+
+  - q: "An A2A task needs more detail from the caller. Which task state represents that?"
+    options:
+      - "submitted"
+      - "completed"
+      - "input-required"
+      - "A2A cannot represent that"
+    answer: 2
+    why: "The task lifecycle is submitted, working, input-required and completed. input-required pauses the task until the caller supplies more detail."
+
+  - q: "What does the MCP gateway do in the reference architecture?"
+    options:
+      - "Holds the model weights"
+      - "Enforces policy, OAuth token exchange and rate limits between agents and tool servers"
+      - "Stores all workflow state"
+      - "Replaces A2A between specialist agents"
+    answer: 1
+    why: "The gateway is the single control point for policy, token exchange and rate limits. Global state and the approval queue stay in the orchestrator."
+
+  - q: "Which defence layer exchanges the user's token for narrow, tool-specific scopes?"
+    options:
+      - "Host"
+      - "Gateway"
+      - "Sandbox"
+      - "CI"
+    answer: 1
+    why: "Least privilege at the gateway means exchanging the user's token for narrow, tool-specific scopes and allowing only approved servers."
+
+  - q: "Which mechanism connects the orchestrator, A2A, MCP and SQL spans into one trace?"
+    options:
+      - "Propagating the W3C traceparent in MCP and A2A _meta"
+      - "A sticky session cookie"
+      - "Caching the tools/list response"
+      - "An idempotency key on writes"
+    answer: 0
+    why: "OpenTelemetry tracing works across hops when traceparent is propagated in _meta. Log input and output hashes, latency and isError rates, and redact PII before export."
+
+  - q: "Which evaluation level checks whether an agent made the expected sequence of MCP calls without redundant loops?"
+    options:
+      - "Component evals"
+      - "Trajectory evals"
+      - "End-to-end outcome evals"
+      - "Protocol conformance"
+    answer: 1
+    why: "Trajectory evals measure the path. Component evals measure single-step correctness, and outcome evals measure whether the ticket was actually resolved."
+
+  - q: "Which control is specifically for stopping a loop from running away?"
+    options:
+      - "Hard budgets enforcing max_steps and max_tokens on every run"
+      - "Parallel reads"
+      - "Tool-list caching"
+      - "PII redaction"
+    answer: 0
+    why: "Hard budgets cap the number of steps and tokens. Caching reduces repeated cost, and parallel reads reduce latency."
+
+  - q: "Which of these is one of the ten pre-launch checks?"
+    options:
+      - "PII redacted before spans are exported"
+      - "All prompts stored indefinitely"
+      - "Every MCP server allowed by default"
+      - "Remove idempotency keys to simplify retries"
+    answer: 0
+    why: "The ten checks include scoped tokens, an approved-server allowlist, sandboxing, approval on destructive tools, pinned definitions, traceparent, PII redaction, evals, budgets and idempotency keys."
+
+  - q: "In the worked run, after the engineer approves the destructive post_public_reply call, what does the orchestrator do?"
+    options:
+      - "Reruns the diagnosis from scratch"
+      - "Makes the final MCP write call with an idempotency key"
+      - "Asks the model to post without a gateway"
+      - "Skips logging because the human approved"
+    answer: 1
+    why: "The approval gate resumes the checkpointed run. The orchestrator makes the final MCP write with an idempotency key, and the write is logged with the approver and trace."
+
+  - q: "Which takeaway answers the guiding question: who holds state?"
+    options:
+      - "Draw the boundary"
+      - "Stateless wires, stateful graphs"
+      - "Defend and observe"
+      - "Start at the right end of the spectrum"
+    answer: 1
+    why: "Keep MCP servers stateless and scalable, and hold durable workflow state in the orchestrator. Models reason inside bounded nodes while code keeps transitions and gates."
+
+  - q: "Which direction is described as emerging in the standards roadmap?"
+    options:
+      - "Agent payments protocols such as x402 and AP2"
+      - "Federated registries, described as mid-term"
+      - "Extensions framework, described as near-term"
+      - "The MCP Registry, which already exists"
+    answer: 0
+    why: "The roadmap lists extensions as near-term, federated registries as mid-term and agent payments protocols such as x402 and AP2 as emerging."

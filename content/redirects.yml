@@ -175,7 +175,9 @@
 - from: Gen AI & Agentic AI/practical-topics/monitoring-and-observability.html
   to: genai/module-5-deployment-safety/responsible-genai/pattern-2-deletes-or-modifies.html
 - from: Gen AI & Agentic AI/capstone/end-to-end-ai-agent-use-case.html
-  to: genai/module-5-deployment-safety/capstone/end-to-end-ai-agent-use-case.html
+  to: genai/module-5-deployment-safety/capstone/why-standardise-mcp.html
+- from: genai/module-5-deployment-safety/capstone/end-to-end-ai-agent-use-case.html
+  to: genai/module-5-deployment-safety/capstone/why-standardise-mcp.html
 - from: genai/module-1-foundations/ai-deep-learning-essentials/what-is-ai.html
   to: genai/module-1-foundations/session-1-ai-dl-essentials/what-is-ai.html
 - from: genai/module-1-foundations/ai-deep-learning-essentials/what-is-machine-learning.html
