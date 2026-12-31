@@ -84,6 +84,15 @@ window.BBL.CHEATSHEETS = {
       "minutes": 50,
       "module": "Module 4",
       "path": "cheatsheets/genai/module-4-multimodal-agentic.html"
+    },
+    {
+      "id": "genai/module-5-deployment-safety",
+      "slug": "module-5-deployment-safety",
+      "title": "Module 5 - Deployment, APIs and AI safety short study",
+      "description": "Short revision for Module 5.1–5.4: responsible AI governance, FastAPI real-time and batch serving, six incident patterns, and MCP, orchestration and A2A.",
+      "minutes": 20,
+      "module": "Module 5",
+      "path": "cheatsheets/genai/module-5-deployment-safety.html"
     }
   ]
 };

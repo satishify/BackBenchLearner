@@ -1,0 +1,243 @@
+id: genai/mock/module-5
+title: "Module 5 Mock Exam"
+minutes: 90
+questions:
+  - q: "A company puts its own logo on a vendor's high-risk hiring model, fine-tunes it on internal CVs, and sells it to clients. How does the EU AI Act classify the company?"
+    section: "5.1 Responsible & Trusted AI"
+    options:
+      - "A deployer, because the underlying model architecture and original training weights still belong to the external vendor"
+      - "A deployer with extra logging duties, because fine-tuning never changes the role assigned by the regulation"
+      - "A provider, because rebranding and substantially modifying a high-risk system shifts provider duties onto the company"
+      - "A joint controller only for candidate data, while the vendor retains all AI Act obligations as sole provider"
+    answer: 2
+    why: "Under Article 25, rebranding a high-risk system under your own name or substantially modifying it shifts provider duties to you. Buying from a vendor removes neither deployer duties nor that risk."
+
+  - q: "ISO/IEC 42001 is voluntary, yet a supplier adopts it because a major customer makes certification a condition of renewal. Which governance lever is operating here?"
+    section: "5.1 Responsible & Trusted AI"
+    options:
+      - "Incentives, because contractual procurement conditions change behaviour even when the standard itself is voluntary"
+      - "Regulation, because a customer contract carries the same direct force as statutory AI law"
+      - "Guidance, because management-system standards set non-binding expectations for organisational behaviour"
+      - "Standards, because certification makes the voluntary management process legally enforceable by itself"
+    answer: 0
+    why: "Standards are voluntary on their own. The incentives lever — contracts, procurement and customer pressure — is what turns a voluntary standard into a condition the supplier must meet."
+
+  - q: "Refund approvers accept an agent's suggestions almost unchanged because it has been right before, rarely checking the claim files. Which oversight failure is most directly shown?"
+    section: "5.1 Responsible & Trusted AI"
+    options:
+      - "Control lapse, because reviewers can bypass a required approval step in the workflow"
+      - "Automation bias, because reviewers anchor on and defer to the model's prior suggestion"
+      - "Haphazard oversight, because reviews occur only when someone remembers to inspect the queue"
+      - "Responsibility gap, because no single named role owns the refund policy"
+    answer: 1
+    why: "HATCH separates oversight failures. Anchoring on and trusting the model's suggestion is automation bias and overreliance; a control lapse means the approval step itself can be skipped or bypassed."
+
+  - q: "A staff member pastes confidential source code into a public chatbot after a vendor update changes its retention policy. Which governance layer and control failed first?"
+    section: "5.1 Responsible & Trusted AI"
+    options:
+      - "Human oversight layer, because no manager reviewed the pasted code before it was submitted"
+      - "Models layer, because the vendor changed model weights without passing a regression test"
+      - "Evidence layer, because the organisation lacked logs of which prompts staff had submitted"
+      - "Data layer and privacy control, because confidential input crossed an unmonitored boundary without data-loss rules"
+    answer: 3
+    why: "The first failure is confidential data leaving the organisation unchecked: the data layer and the privacy control (what data may enter AI tools and where it goes). Missing logs or absent review make it worse later, but come after the data crosses."
+
+  - q: "A public-facing summarisation agent starts looping over long documents and runs up a large model API bill over a weekend. Which control was missing?"
+    section: "5.1 Responsible & Trusted AI"
+    options:
+      - "Cost control, with an automatic spend cap that stops calls over budget"
+      - "Hallucination management, with grounded citations attached to every long-document summary produced"
+      - "Privacy control, with redaction of personal identifiers before text reaches the model"
+      - "Guardrails testing, with adversarial prompts run against the agent before each release"
+    answer: 0
+    why: "Control 4, cost control, asks who owns the bill and at what spend the system stops by itself. Token budgets and hard spend cut-offs stop runaway loops; citations, redaction and red-team prompts do not cap spend."
+
+  - q: "A vendor refuses to share per-group bias results and demands a broad liability waiver, offering only a high overall benchmark score. What is the right procurement response?"
+    section: "5.1 Responsible & Trusted AI"
+    options:
+      - "Proceed if overall benchmark scores exceed internal targets, since aggregate accuracy bounds subgroup error rates"
+      - "Proceed with a smaller pilot budget, because piloting transfers legal liability back to the model provider"
+      - "Escalate as a governance risk, because refusing test evidence alongside a liability waiver blocks accountability"
+      - "Accept the waiver if the vendor agrees to notify your team after future security breaches"
+    answer: 2
+    why: "A vendor asking for broad liability waivers while refusing test evidence is flagged in 5.1 as a governance risk to escalate, not just a commercial term. Overall scores can hide group-level harm, and breach notification does not address liability or bias evidence."
+
+  - q: "A client sends a fraud-scoring request with `age` as a string instead of a number. The endpoint should reject it so the client fixes the payload. Which response fits?"
+    section: "5.2 Serving & APIs"
+    options:
+      - "Return 422 with field-level validation details so the caller fixes the request before retrying"
+      - "Return 500 with a structured error message so the caller retries after a short backoff"
+      - "Return 503 with a Retry-After header so the caller queues the request for later"
+      - "Return 200 with an error field in the body so gateways keep reporting healthy responses"
+    answer: 0
+    why: "Status codes instruct the caller's retry logic. 422 means validation failed and retrying the same payload will fail again. 500 and 503 invite retries, and 200 with an error body hides failure from monitoring."
+
+  - q: "An engineer writes an endpoint as `async def` and runs a heavy PyTorch forward pass directly inside it. Latency for unrelated endpoints spikes. What explains this?"
+    section: "5.2 Serving & APIs"
+    options:
+      - "`async def` routes bypass FastAPI's threadpool, so all requests share one blocking worker process"
+      - "PyTorch releases the GIL during inference, which causes FastAPI's router to deadlock concurrent requests"
+      - "CPU-heavy inference runs on the event loop inside `async def`, starving other concurrent requests"
+      - "Dependency injection re-initialises the model weights on every call to an `async def` route"
+    answer: 2
+    why: "`async def` is for waiting on external I/O. CPU- or GPU-heavy model work placed directly inside it blocks the single event loop. Use plain `def` or `run_in_threadpool` for model maths, and load weights once at startup."
+
+  - q: "A 7B model is quantised from FP16 to INT8 to fit on a smaller GPU. Which statement about memory and evaluation is correct?"
+    section: "5.2 Serving & APIs"
+    options:
+      - "Weights drop to 3.5 GB, KV cache halves too, and re-evaluation is rarely needed"
+      - "Weights drop from 28 GB to 7 GB, and per-group metrics remain unchanged by rounding"
+      - "Weights drop to 7 GB, and KV cache disappears because activations move to INT8"
+      - "Weights drop to 7 GB, KV cache still grows, and per-group metrics must be re-checked"
+    answer: 3
+    why: "Weight memory is parameters times bytes per parameter: 7B at FP16 is 14 GB and at INT8 is about 7 GB (3.5 GB would be 0.5 bytes, FP32 is 28 GB). KV cache grows with context and batch size, and quantisation can shift predictions so per-group results must be re-run."
+
+  - q: "A nightly risk-scoring job scores 40 million rows and runs for three hours. A client submits the job over HTTP. Which API design is most appropriate?"
+    section: "5.2 Serving & APIs"
+    options:
+      - "Hold the HTTP connection open and return 200 only after every chunk of rows finishes scoring"
+      - "Return 202 with a job ID and status URL, and process chunks on queue workers"
+      - "Return 503 with a Retry-After header until a worker thread becomes free to score"
+      - "Return 200 immediately with partial scores and stream the remaining chunks over the same socket"
+    answer: 1
+    why: "Long batch work uses the asynchronous job contract: POST returns 202 Accepted immediately with a job ID and status URL, workers pull from a queue and write results to storage, and clients poll or receive a webhook."
+
+  - q: "A ten-hour batch scoring job crashes at hour nine. Which design lets it resume safely without duplicating or corrupting outputs?"
+    section: "5.2 Serving & APIs"
+    options:
+      - "Write results per chunk with a completion checkpoint and make chunk outputs idempotent"
+      - "Restart the full job from row zero using a fresh model version to avoid stale state"
+      - "Increase worker memory limits and rerun only the final aggregation step from memory buffers"
+      - "Switch failed chunks to a fallback model so the remaining hour finishes within the deadline"
+    answer: 0
+    why: "Survivable batch jobs chunk input, record finished chunks in checkpoints and write deterministic, idempotent per-chunk outputs so reruns are safe. Changing model versions mid-job or swapping models changes outputs; restarting from row zero wastes completed work."
+
+  - q: "During a primary model outage, an endpoint silently falls back to a much older model and keeps returning 200 responses. What is the main risk highlighted in responsible serving?"
+    section: "5.2 Serving & APIs"
+    options:
+      - "Fallback models always increase GPU memory use until the primary model recovers its weights"
+      - "Clients interpret 200 responses as cached predictions and never display the model's explanation"
+      - "The fallback is often the least-tested path, and its defaults need explicit testing"
+      - "Rollback triggers automatically on HTTP 500 errors even when fallback predictions remain accurate"
+    answer: 2
+    why: "A fallback model is often the least-tested model you own, yet it serves real decisions during incidents. The failure-path lesson calls for tested fallbacks and for putting the degraded default explicitly in the response contract."
+
+  - q: "A municipal chatbot tells residents an incorrect permit refund rule, and the city refuses refunds because the webpage footer said 'answers may contain errors'. Which lesson from Pattern 1 applies?"
+    section: "5.3 Case Patterns"
+    options:
+      - "A public disclaimer transfers liability to the user once the terms of service mention AI"
+      - "Disclaimers do not replace grounded sources and named verification before a claim becomes a commitment"
+      - "Municipal chatbots should cite internal policy PDFs verbatim without checking whether policies changed"
+      - "The fix is a stronger model fine-tuned on last year's refund rules before deployment"
+    answer: 1
+    why: "Pattern 1 cases such as Air Canada and NYC MyCity show that disclaimers do not fix a wrong answer presented as the organisation's word. A claim must be grounded in current sources and verified by a named person before it becomes a commitment."
+
+  - q: "An ops agent needs to restart failed containers in staging. Under the permission ladder, which setup matches authority to the task?"
+    section: "5.3 Case Patterns"
+    options:
+      - "Cluster-admin credentials for all environments, with the staging-only rule written in the system prompt"
+      - "Read-only metric access plus permission to post restart commands into the team's shared Slack channel"
+      - "Shared production service token, because staging and production pipelines should share rollback credentials"
+      - "Scoped staging restart permissions with action logs, reversibility and a tested stop control"
+    answer: 3
+    why: "Pattern 2 fixes come from system-enforced permissions matched to the tier (write/modify here), action logs tied to the agent, reversibility and a tested stop. Prompt rules and shared production tokens leave write authority wider than the task."
+
+  - q: "A user disconnects an email agent from Google, yet hours later the agent summarises old emails from its own memory. What does this revocation gap show?"
+    section: "5.3 Case Patterns"
+    options:
+      - "Disconnecting a connector revokes future access but leaves previously indexed copies unless deletion is enforced"
+      - "OAuth tokens stay valid for hours after revocation unless the user rotates their Google password"
+      - "Context compaction restores old permissions that the platform had already revoked for the connector"
+      - "Summaries derived from emails count as new model outputs rather than retained personal data copies"
+    answer: 0
+    why: "The revocation gap has two parts: disconnecting a connector does not delete copies the agent already stored, and stop instructions held only in prompts can be lost. Revocation must cover stored copies and per-action platform enforcement."
+
+  - q: "An external email contains hidden instructions that make a support assistant paste another customer's ticket history into its reply. Which incident pattern is this?"
+    section: "5.3 Case Patterns"
+    options:
+      - "Pattern 1, wrong answer becomes a commitment, because the reply states ticket facts"
+      - "Pattern 5, supply chain reaches production, because external text crossed the boundary"
+      - "Pattern 4, sensitive data enters prompts or tools, exposing data across entitlements"
+      - "Pattern 3, keeps acting after stop, because the attacker overrode session instructions"
+    answer: 2
+    why: "This matches indirect prompt injection and Pattern 4 (sensitive data crosses a boundary nobody logged), as in EchoLeak. Pattern 5 is untrusted code, packages or lab artefacts reaching production, and Pattern 3 is failure to stop acting."
+
+  - q: "An auditor asks for proof that assurance testing before launch covered repeatability, external audit, interoperability and benchmark limits. Which framework supplies that checklist?"
+    section: "5.3 Case Patterns"
+    options:
+      - "NIST AI RMF 1.0, through its four functions of Govern, Map, Measure and Manage"
+      - "SHIELD UP, through its eight checks from scenario identification to proportionate mitigation"
+      - "CLEAR, through its five checks on claims, limitations, ethics, authenticity and reality"
+      - "CERTIFY, through conformance, external audit, repeatability, technical, interoperability, framework and benchmark tests"
+    answer: 3
+    why: "CERTIFY is the pre-production assurance checklist covering Conformance, External audit, Repeatability, Technical validation, Interoperability, Framework coverage and Yield to benchmarks. NIST AI RMF and SHIELD UP organise risk work broadly; CLEAR tests public claims."
+
+  - q: "A finance director authorises an urgent transfer after a video call with someone appearing to be the CFO. Which control set best addresses Pattern 6?"
+    section: "5.3 Case Patterns"
+    options:
+      - "Lower model temperature, watermark synthetic audio and log all video conferencing metadata centrally"
+      - "Spend caps, dual approval above thresholds and call-back verification to a known number"
+      - "Model cards for voice vendors and a post-incident disclosure template for affected customers"
+      - "Permission tier labels on draft documents and quarterly reviews of prompt templates"
+    answer: 1
+    why: "Pattern 6 is money moving on a model's or a fake's say-so (as in the Arup deepfake CFO case). The defences are system-enforced price/spend limits, dual approval above thresholds, out-of-band call-back to a known number and a stop rule."
+
+  - q: "In MCP, a user types `/triage-escalation` to run a reusable template, while the model decides to call `fetch_ticket` on its own. Which pairing explains who controls each?"
+    section: "5.4 MCP & Orchestration"
+    options:
+      - "The host controls both primitives, because only the application can send requests over JSON-RPC"
+      - "The model controls both primitives, because slash commands are compiled into tool schemas"
+      - "The server controls prompts, while resources are triggered by the model during reasoning"
+      - "Prompts are user-controlled reusable templates, whereas tools are model-controlled executable functions"
+    answer: 3
+    why: "MCP assigns three different controllers: tools are model-controlled, resources are application-controlled read-only context by URI, and prompts are user-controlled templates typically surfaced as slash commands."
+
+  - q: "`fetch_ticket` receives a schema-valid ID `TKT-4812` that does not exist in the database. How should the MCP server report this so the model can recover?"
+    section: "5.4 MCP & Orchestration"
+    options:
+      - "Return a normal result with `isError: true` and a clear message inside the model's context"
+      - "Return a JSON-RPC protocol error with code -32602 so the model is forced to stop looping"
+      - "Return `readOnlyHint: false` in the tool annotation and drop the connection without a response"
+      - "Return HTTP 500 and rely on the gateway's retry policy to find a ticket replica"
+    answer: 0
+    why: "The request was protocol-valid, so the failure is a tool error: return a result with `isError: true` and an explanation so the model sees it and can retry with another ID or ask the user. Protocol errors belong to malformed requests and unknown methods."
+
+  - q: "Under the stateless MCP spec, an operator wants a gateway to route and rate-limit `tools/call` requests without parsing JSON bodies or using sticky sessions. What supports this?"
+    section: "5.4 MCP & Orchestration"
+    options:
+      - "Sticky sessions keyed by session ID, with each client holding one persistent connection"
+      - "Reading `Mcp-Method` and `Mcp-Name` headers while context travels in each request's `_meta`"
+      - "An `Mcp-Session-Id` header issued at handshake and cached in shared replica memory"
+      - "Synchronous replication of server session memory across all replicas before each call"
+    answer: 1
+    why: "The stateless spec removes handshake sessions and puts protocol version and client context in `_meta` on every request. `Mcp-Method` and `Mcp-Name` headers let gateways route, rate-limit and filter without parsing the body or pinning sessions."
+
+  - q: "A local MCP server launched over stdio marks its `export_all_rows` tool with `readOnlyHint: true`. Why should the host still treat the call cautiously?"
+    section: "5.4 MCP & Orchestration"
+    options:
+      - "stdio servers cannot use OAuth tokens, so every export call travels over unencrypted public HTTP"
+      - "stdio servers run with the launching user's OS privileges, and self-reported annotations can be wrong"
+      - "`readOnlyHint: true` disables write permissions only when the server runs behind an MCP gateway"
+      - "Local servers are exempt from `tools/list` schema checks unless pinned in a registry"
+    answer: 1
+    why: "A stdio MCP server is a local process running with your OS user's credentials and file access, and tool annotations are unverified claims by the server author. Scope credentials narrowly and never auto-approve on an annotation alone."
+
+  - q: "A ticket pipeline must always run fixed triage, compliance and approval steps in order, but allow open-ended tool exploration inside the diagnosis step. Which orchestration choice fits?"
+    section: "5.4 MCP & Orchestration"
+    options:
+      - "A pure autonomous ReAct agent with all tools and no fixed node boundaries"
+      - "A swarm of peer agents coordinating on a shared blackboard without a coordinator"
+      - "A deterministic workflow skeleton with a bounded agentic loop inside the diagnosis node"
+      - "A handoff chain where every specialist agent keeps acting on the ticket in parallel"
+    answer: 2
+    why: "The hybrid pattern is the production sweet spot: code owns the fixed business path and approval gates, while an agentic loop is allowed only inside the node that genuinely needs runtime judgement."
+
+  - q: "A support orchestrator must delegate a multi-minute refund investigation to a billing agent owned by another team running a different framework, sharing only outcomes. Which protocol fits between them?"
+    section: "5.4 MCP & Orchestration"
+    options:
+      - "MCP over stdio, keeping a local subprocess pipe open between the two separate teams"
+      - "MCP `subscriptions/listen` on shared database URIs to stream refund progress between frameworks"
+      - "MCP prompt templates imported remotely so the peer's tools run inside our own host loop"
+      - "A2A tasks discovered through an agent card at `/.well-known/agent.json`, tracked asynchronously"
+    answer: 3
+    why: "A2A is horizontal agent-to-agent delegation for peers that reason independently across teams and frameworks: discover capabilities from the agent card, then track an async task through states such as working, input-required and completed. MCP is vertical, from one agent down to its tools."
