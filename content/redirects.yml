@@ -165,15 +165,15 @@
 - from: Gen AI & Agentic AI/build-skills/workflow-automation-concepts.html
   to: genai/module-5-deployment-safety/serving-and-apis/batch-inference-and-job-api.html
 - from: Gen AI & Agentic AI/practical-topics/use-cases.html
-  to: genai/module-5-deployment-safety/responsible-genai/use-cases.html
+  to: genai/module-5-deployment-safety/responsible-genai/reading-ai-incidents.html
 - from: Gen AI & Agentic AI/practical-topics/evaluation-metrics.html
-  to: genai/module-5-deployment-safety/responsible-genai/evaluation-metrics.html
+  to: genai/module-5-deployment-safety/responsible-genai/from-case-to-control.html
 - from: Gen AI & Agentic AI/practical-topics/guardrails-and-security.html
-  to: genai/module-5-deployment-safety/responsible-genai/guardrails-and-security.html
+  to: genai/module-5-deployment-safety/responsible-genai/pattern-2-deletes-or-modifies.html
 - from: Gen AI & Agentic AI/practical-topics/prompt-injection-and-tool-misuse-risks.html
-  to: genai/module-5-deployment-safety/responsible-genai/prompt-injection-and-tool-misuse-risks.html
+  to: genai/module-5-deployment-safety/responsible-genai/pattern-4-sensitive-data-in-prompts.html
 - from: Gen AI & Agentic AI/practical-topics/monitoring-and-observability.html
-  to: genai/module-5-deployment-safety/responsible-genai/monitoring-and-observability.html
+  to: genai/module-5-deployment-safety/responsible-genai/pattern-2-deletes-or-modifies.html
 - from: Gen AI & Agentic AI/capstone/end-to-end-ai-agent-use-case.html
   to: genai/module-5-deployment-safety/capstone/end-to-end-ai-agent-use-case.html
 - from: genai/module-1-foundations/ai-deep-learning-essentials/what-is-ai.html

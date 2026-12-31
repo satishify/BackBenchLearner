@@ -239,11 +239,16 @@
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/drift-and-accountability.html</loc></url>
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/choosing-a-serving-pattern.html</loc></url>
   <url><loc>https://backbenchlearner.com/quiz.html?t=genai&amp;c=module-5-deployment-safety/serving-and-apis</loc></url>
-  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/use-cases.html</loc></url>
-  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/evaluation-metrics.html</loc></url>
-  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/guardrails-and-security.html</loc></url>
-  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/prompt-injection-and-tool-misuse-risks.html</loc></url>
-  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/monitoring-and-observability.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/reading-ai-incidents.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/pattern-1-wrong-answer-commitment.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/pattern-1-signed-documents-and-clinical-decisions.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/pattern-2-deletes-or-modifies.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/pattern-3-keeps-acting-after-stop.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/pattern-4-sensitive-data-in-prompts.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/pattern-5-supply-chain-reaches-production.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/pattern-6-spending-and-financial-decisions.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/older-pattern-same-missing-gates.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/from-case-to-control.html</loc></url>
   <url><loc>https://backbenchlearner.com/quiz.html?t=genai&amp;c=module-5-deployment-safety/responsible-genai</loc></url>
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/capstone/end-to-end-ai-agent-use-case.html</loc></url>
   <url><loc>https://backbenchlearner.com/quiz.html?t=genai&amp;c=module-5-deployment-safety/capstone</loc></url>

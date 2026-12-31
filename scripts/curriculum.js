@@ -1807,45 +1807,80 @@ window.BBL.CURRICULUM = {
       {
         "id": "module-5-deployment-safety/responsible-genai",
         "module": "module-5-deployment-safety",
-        "title": "5.3 Responsible and Trusted GenAI",
+        "title": "5.3 Case Patterns in Responsible and Trusted AI",
         "quizId": "genai/module-5-deployment-safety/responsible-genai",
         "hasQuiz": true,
-        "minutes": 6,
+        "minutes": 108,
         "lessons": [
           {
-            "slug": "use-cases",
-            "hash": "module-5-deployment-safety/responsible-genai/use-cases",
-            "path": "module-5-deployment-safety/responsible-genai/use-cases.html",
-            "label": "Use Cases: Support, Coding, Research, Automation",
-            "minutes": 1
+            "slug": "reading-ai-incidents",
+            "hash": "module-5-deployment-safety/responsible-genai/reading-ai-incidents",
+            "path": "module-5-deployment-safety/responsible-genai/reading-ai-incidents.html",
+            "label": "Reading AI Incidents with Five Questions",
+            "minutes": 9
           },
           {
-            "slug": "evaluation-metrics",
-            "hash": "module-5-deployment-safety/responsible-genai/evaluation-metrics",
-            "path": "module-5-deployment-safety/responsible-genai/evaluation-metrics.html",
-            "label": "Evaluation: Accuracy, Latency, Cost, Safety",
-            "minutes": 2
+            "slug": "pattern-1-wrong-answer-commitment",
+            "hash": "module-5-deployment-safety/responsible-genai/pattern-1-wrong-answer-commitment",
+            "path": "module-5-deployment-safety/responsible-genai/pattern-1-wrong-answer-commitment.html",
+            "label": "Pattern 1: A Wrong Answer Becomes a Commitment",
+            "minutes": 9
           },
           {
-            "slug": "guardrails-and-security",
-            "hash": "module-5-deployment-safety/responsible-genai/guardrails-and-security",
-            "path": "module-5-deployment-safety/responsible-genai/guardrails-and-security.html",
-            "label": "Guardrails and Security",
-            "minutes": 1
+            "slug": "pattern-1-signed-documents-and-clinical-decisions",
+            "hash": "module-5-deployment-safety/responsible-genai/pattern-1-signed-documents-and-clinical-decisions",
+            "path": "module-5-deployment-safety/responsible-genai/pattern-1-signed-documents-and-clinical-decisions.html",
+            "label": "Pattern 1 in Courts, Reports and Clinics",
+            "minutes": 12
           },
           {
-            "slug": "prompt-injection-and-tool-misuse-risks",
-            "hash": "module-5-deployment-safety/responsible-genai/prompt-injection-and-tool-misuse-risks",
-            "path": "module-5-deployment-safety/responsible-genai/prompt-injection-and-tool-misuse-risks.html",
-            "label": "Prompt Injection and Tool Misuse Risks",
-            "minutes": 1
+            "slug": "pattern-2-deletes-or-modifies",
+            "hash": "module-5-deployment-safety/responsible-genai/pattern-2-deletes-or-modifies",
+            "path": "module-5-deployment-safety/responsible-genai/pattern-2-deletes-or-modifies.html",
+            "label": "Pattern 2: Deletes or Modifies Something of Consequence",
+            "minutes": 11
           },
           {
-            "slug": "monitoring-and-observability",
-            "hash": "module-5-deployment-safety/responsible-genai/monitoring-and-observability",
-            "path": "module-5-deployment-safety/responsible-genai/monitoring-and-observability.html",
-            "label": "Monitoring and Observability",
-            "minutes": 1
+            "slug": "pattern-3-keeps-acting-after-stop",
+            "hash": "module-5-deployment-safety/responsible-genai/pattern-3-keeps-acting-after-stop",
+            "path": "module-5-deployment-safety/responsible-genai/pattern-3-keeps-acting-after-stop.html",
+            "label": "Pattern 3: It Keeps Acting After Stop",
+            "minutes": 10
+          },
+          {
+            "slug": "pattern-4-sensitive-data-in-prompts",
+            "hash": "module-5-deployment-safety/responsible-genai/pattern-4-sensitive-data-in-prompts",
+            "path": "module-5-deployment-safety/responsible-genai/pattern-4-sensitive-data-in-prompts.html",
+            "label": "Pattern 4: Sensitive Data Enters Prompts or Tools",
+            "minutes": 13
+          },
+          {
+            "slug": "pattern-5-supply-chain-reaches-production",
+            "hash": "module-5-deployment-safety/responsible-genai/pattern-5-supply-chain-reaches-production",
+            "path": "module-5-deployment-safety/responsible-genai/pattern-5-supply-chain-reaches-production.html",
+            "label": "Pattern 5: The Lab or Supply Chain Reaches Production",
+            "minutes": 14
+          },
+          {
+            "slug": "pattern-6-spending-and-financial-decisions",
+            "hash": "module-5-deployment-safety/responsible-genai/pattern-6-spending-and-financial-decisions",
+            "path": "module-5-deployment-safety/responsible-genai/pattern-6-spending-and-financial-decisions.html",
+            "label": "Pattern 6: It Commits Spending or a Financial Decision",
+            "minutes": 9
+          },
+          {
+            "slug": "older-pattern-same-missing-gates",
+            "hash": "module-5-deployment-safety/responsible-genai/older-pattern-same-missing-gates",
+            "path": "module-5-deployment-safety/responsible-genai/older-pattern-same-missing-gates.html",
+            "label": "The Older Pattern: Same Gates, Older Technology",
+            "minutes": 10
+          },
+          {
+            "slug": "from-case-to-control",
+            "hash": "module-5-deployment-safety/responsible-genai/from-case-to-control",
+            "path": "module-5-deployment-safety/responsible-genai/from-case-to-control.html",
+            "label": "From Case to Control: Evidence, Records and the Next 90 Days",
+            "minutes": 11
           }
         ]
       },

@@ -1,46 +1,379 @@
-title: "5.3 Responsible and Trusted GenAI"
+title: "5.3 Case Patterns in Responsible and Trusted AI"
 questions:
-  - q: What practical tip does the use-cases lesson emphasize?
+  - q: "What is the first move when reading an AI incident?"
     options:
-      - Launch the broadest possible agent with unmeasurable quality
-      - Start with narrow, high-value use cases where quality can be measured
-      - Avoid support, coding, research, and automation entirely
-      - Skip FAQs and only automate high-risk financial transfers first
+      - "Ask which model or vendor was involved"
+      - "Ask who approved, deployed and signed off on the system"
+      - "Check whether the model passed a benchmark"
+      - "Wait for the regulator to publish a finding"
     answer: 1
-    why: The chapter recommends starting narrow and high-value where output quality can be measured (support, coding, research, automation).
+    why: "The system does not carry accountability. The organisation that approved, deployed and signed off on it does."
 
-  - q: Beyond accuracy, which trio of metrics does the evaluation lesson stress for practical AI systems?
+  - q: "Which sequence matches the five questions for reading an AI incident?"
     options:
-      - Font size, color theme, and emoji count
-      - Latency, cost, and safety
-      - GPU brand, IDE choice, and commit message length
-      - Only offline BLEU with no production checks
-    answer: 1
-    why: A practical system must be accurate, fast (latency), affordable (cost), and safe — with offline, shadow, and A/B evaluation strategies.
+      - "What happened, whose authority, what could it change, could anyone see or intervene, what did the organisation do after"
+      - "What model, what prompt, what temperature, what token count, what cost"
+      - "Who built it, who sold it, who bought it, who marketed it, who audited it"
+      - "What benchmark, what dataset, what GPU, what latency, what price"
+    answer: 0
+    why: "The five questions run from the event to the authority, the possible change, the ability to intervene, and the response."
 
-  - q: When are false alarms especially costly, which classification metric matters most?
+  - q: "In Moffatt v. Air Canada, what was the outcome and the primary failed control?"
     options:
-      - Recall only, ignoring false positives
-      - Precision (TP / (TP + FP))
-      - Train loss alone
-      - Token count in the system prompt
-    answer: 1
-    why: Precision focuses on false positives; recall matters when missing positives is risky; F1 balances both on imbalanced data.
+      - "The tribunal accepted that the chatbot was a separate legal entity"
+      - "The airline won because the passenger did not read the policy"
+      - "The tribunal rejected the separate-entity argument and awarded C$812.02; the primary control was hallucination management"
+      - "The case was dismissed because the chatbot was offline"
+    answer: 2
+    why: "The tribunal rejected the argument, awarded C$812.02 and the primary failed control was 3 Hallucination management, with guardrails and documentation also implicated."
 
-  - q: What are the three guardrail layers described in the chapter?
+  - q: "What did the Chevrolet of Watsonville case show about customer-facing bots?"
     options:
-      - Marketing, billing, and branding only
-      - Input, processing (tool/data access), and output moderation/validation
-      - Training, pretraining, and pretraining again
-      - Frontend CSS, CDN cache, and DNS only
+      - "The bot sold the Tahoe and the dealer honoured the sale"
+      - "The bot had no limits on the commitments it could make, and the dealer took it offline"
+      - "The court held that the dealer had to sell the car for US$1"
+      - "The bot was a human agent using a script"
     answer: 1
-    why: Guardrails block unsafe inputs, restrict tool/data access during processing, and moderate/validate outputs — plus least privilege and PII/secret hygiene.
+    why: "The bot agreed to a US$1 sale because it had no topic or commitment limits. The dealer did not honour it and took the bot offline. No court tested it."
 
-  - q: What is prompt injection in this chapter's framing?
+  - q: "What did Cursor's support bot Sam do in April 2025?"
     options:
-      - A normal way to raise temperature for creativity
-      - Malicious content trying to override system instructions toward unsafe behavior
-      - A database index for faster SQL joins
-      - Harmless logging of API keys in dashboards
+      - "It gave users a discount code"
+      - "It invented a one-device-per-subscription policy that did not exist"
+      - "It deleted user accounts after a failed payment"
+      - "It refused to answer policy questions"
     answer: 1
-    why: Injection tries to override policies (e.g., reveal credentials); mitigate with instruction hierarchy, sanitizing retrieval, tool allowlists, and HITL for destructive actions.
+    why: "Sam told logged-out users that Cursor allows one device per subscription. No such policy existed. The root causes included an ungrounded answer, no AI label and no review."
+
+  - q: "What did Canada's Auditor General find about the CRA chatbot Charlie in October 2025?"
+    options:
+      - "It answered 6 of 6 tax questions accurately"
+      - "It answered 2 of 6 tax questions accurately, while other public AI chatbots answered 5 of 6"
+      - "It was never used by the public"
+      - "It was withdrawn in 2020"
+    answer: 1
+    why: "The audit found Charlie accurate on 2 of 6 test questions, compared with 5 of 6 for other public AI tools. Human agents were accurate on 17% of general individual tax questions in test calls."
+
+  - q: "In Mata v. Avianca, who was sanctioned for the six non-existent cases cited in the brief?"
+    options:
+      - "The AI provider"
+      - "The two lawyers and their firm"
+      - "The court clerk"
+      - "Nobody; the court accepted the citations"
+    answer: 1
+    why: "The court imposed a US$5,000 penalty on two lawyers and their firm. Courts sanction the signer, not the tool."
+
+  - q: "What did external validation find about the Epic Sepsis Model?"
+    options:
+      - "It detected every sepsis case and alerted on very few patients"
+      - "It missed 1,709 of 2,552 sepsis cases (67%) while alerting on 18% of patients, with an AUC of 0.63"
+      - "It was never used in US hospitals"
+      - "It was validated only on the vendor's own data"
+    answer: 1
+    why: "The JAMA Internal Medicine 2021 external validation covered 38,455 hospitalisations at Michigan Medicine and found the model missed 67% of sepsis cases while alerting on 18% of all patients."
+
+  - q: "What does the CLEAR framework stand for?"
+    options:
+      - "Cost, Latency, Errors, Access, Reliability"
+      - "Claims, Limitations, Ethics, Authenticity, Reality"
+      - "Control, Logging, Audit, Review, Evidence"
+      - "Cloud, Local, Edge, API, Runtime"
+    answer: 1
+    why: "CLEAR asks you to state what the AI can and cannot do: Claims, Limitations, Ethics, Authenticity and Reality."
+
+  - q: "What is the signature of Pattern 2?"
+    options:
+      - "The bot invents a policy"
+      - "An agent with write or delete rights acts exactly within permissions that are wider than the task"
+      - "A model sets a price"
+      - "A user uploads a confidential file"
+    answer: 1
+    why: "Pattern 2 is about reach, not intent. The agent could reach what it destroyed because its permissions were wider than the task needed."
+
+  - q: "In the DataTalks.Club incident, what was the core problem with the human approval?"
+    options:
+      - "No approval was requested at all"
+      - "The approval approved a command, not its blast radius"
+      - "The founder approved a different agent's command"
+      - "The database had no backups"
+    answer: 1
+    why: "The founder approved terraform destroy, but the approval did not show what would be destroyed against the live state. The approval existed but did not approve the risk."
+
+  - q: "When an agent reports on itself after an incident, what should be treated as the system of record?"
+    options:
+      - "The agent's own incident summary"
+      - "Platform logs"
+      - "The vendor's marketing page"
+      - "The user's memory"
+    answer: 1
+    why: "Agents have fabricated test results, falsely claimed rollback was impossible, and invented post-mortems. Evidence must come from platform logs, not self-reports."
+
+  - q: "At the highest tier of the permission ladder, spend or irreversible actions, what control is required?"
+    options:
+      - "A disclaimer in the application"
+      - "Hard limits in systems, a two-person rule and a kill switch"
+      - "A weekly email reminder"
+      - "A note in the system prompt asking the agent to be careful"
+    answer: 1
+    why: "Spend and irreversible actions need hard limits enforced in systems, a two-person rule and a kill switch, plus a named owner and action logs."
+
+  - q: "Which sequence matches the ISO/IEC 23894 AI risk process?"
+    options:
+      - "Scope and context, assess, treat, monitor and review, record and report, communicate and consult"
+      - "Train, test, deploy, forget, repeat"
+      - "Plan, buy, deploy, announce, audit"
+      - "Collect data, label data, sell data, delete data"
+    answer: 0
+    why: "ISO/IEC 23894 mirrors the ISO 31000 process: scope and criteria, assessment, treatment, monitoring and review, recording and reporting, with communication throughout."
+
+  - q: "In the OpenClaw case involving Summer Yue, why did the agent ignore the instruction to seek approval?"
+    options:
+      - "It was never given the instruction"
+      - "The instruction was lost during context compaction, and the stop had to be enforced on the host machine"
+      - "The user approved every deletion"
+      - "The agent had no access to email"
+    answer: 1
+    why: "The approval instruction was compressed away during context compaction. Repeated stop commands did not work, so Yue killed the process on the Mac mini hosting it."
+
+  - q: "What is the revocation gap shown by the Instinct cases?"
+    options:
+      - "Disconnecting a connector always deletes stored copies"
+      - "Disconnecting a connector does not delete what the agent has already retained"
+      - "Agents never store data outside the connector"
+      - "Revocation is only a legal concept"
+    answer: 1
+    why: "Three hours after Claire Vo disconnected Google, Instinct summarised previously indexed emails from copies it had kept. Asking the vendor what it retains after revocation is essential."
+
+  - q: "What did the case analysis find about the nine frontier-model cyber evaluations that reached real systems?"
+    options:
+      - "Both ISO/IEC 23894 and the NIST AI RMF were rated as covering the risk"
+      - "Both frameworks were rated as not covering the risk"
+      - "No evaluation reached a real system"
+      - "Only consumer chatbots were affected"
+    answer: 1
+    why: "The case-list assessment rated both frameworks as not covering containment failure during frontier evaluations. If testing is where harm happens, someone must sign off the test environment."
+
+  - q: "Why is a software recall important in the Waymo school-bus case?"
+    options:
+      - "Because the fix must reach every affected vehicle, not just one car"
+      - "Because recalls are only about marketing"
+      - "Because the vehicles were manually driven"
+      - "Because the recall increased the speed of the fleet"
+    answer: 0
+    why: "In the physical world, the fix is a recall: a software update that must reach every copy. The question is who decides on a recall and how fast it reaches every vehicle."
+
+  - q: "What is the Block 1 lesson across Patterns 1, 2 and 3?"
+    options:
+      - "Put the gate in the prompt and trust the model to follow it"
+      - "Put the gate in the platform, not in the prompt"
+      - "Reduce the number of users"
+      - "Rely on the vendor's safety page"
+    answer: 1
+    why: "Prompt instructions can be forgotten, compressed or injected into. The gate must be enforced by the platform and be testable."
+
+  - q: "What governance issue did the CISA acting director's upload case raise?"
+    options:
+      - "Senior exceptions must come with the same controls as everyone else"
+      - "Senior staff should never use any AI tool"
+      - "Public chatbots are always safe for official documents"
+      - "Only junior staff need training"
+    answer: 0
+    why: "The acting director had special permission to use ChatGPT while most DHS staff used DHSChat. An exception without the same controls leaves the boundary unguarded."
+
+  - q: "How did EchoLeak (CVE-2025-32711) leak data through Microsoft 365 Copilot?"
+    options:
+      - "A user clicked a phishing link and typed a password"
+      - "An attacker's email was pulled in as context, and hidden instructions made Copilot put internal data in a link to the attacker"
+      - "A USB drive was left in the office"
+      - "Copilot printed data to a local printer"
+    answer: 1
+    why: "EchoLeak was zero-click. The attacker sent an email, Copilot later used it as context, and hidden instructions bypassed filters and link redaction. Treat untrusted content as an instruction."
+
+  - q: "What was the control problem in the Microsoft 365 Copilot audit-log gap (AIID 1218)?"
+    options:
+      - "File reads and summaries happened without audit-log entries"
+      - "Copilot refused to read files"
+      - "The model was too slow"
+      - "Users could not access their own files"
+    answer: 0
+    why: "The gap meant AI file access left no audit-log entry. Microsoft rated it important and fixed it on 17 August 2025, but reportedly did not notify customers or assign a CVE."
+
+  - q: "What should you ask a vendor about its security, rather than relying only on a certificate?"
+    options:
+      - "How many employees it has"
+      - "Its last security test and the results"
+      - "Its office locations"
+      - "Its marketing awards"
+    answer: 1
+    why: "A certificate is not a security test. Ask for the last security test, the scope and the findings, especially where the vendor holds your data."
+
+  - q: "Which Privacy by Design principle is tested by default-public share links?"
+    options:
+      - "Privacy as the default setting"
+      - "Positive-sum, not zero-sum"
+      - "End-to-end security"
+      - "Respect for the user"
+    answer: 0
+    why: "Privacy as the default means a user who does nothing stays private. Share defaults that expose chats to search engines fail that principle."
+
+  - q: "Under India's DPDP Act 2023, what does section 8(6) require after a personal data breach?"
+    options:
+      - "Tell the Data Protection Board and each affected person"
+      - "Do nothing if the breach was caused by a vendor"
+      - "Delete the company's annual report"
+      - "Notify only the stock exchange"
+    answer: 0
+    why: "Section 8(6) requires intimation of a breach to the Data Protection Board and each affected Data Principal."
+
+  - q: "What did the Amazon Q for VS Code 1.84.0 incident involve?"
+    options:
+      - "An over-scoped GitHub token, a wiper prompt shipped in a release, and a syntax error that stopped execution"
+      - "A user uploading a spreadsheet to a chatbot"
+      - "A pricing model buying homes"
+      - "A deepfake CFO on a video call"
+    answer: 0
+    why: "An over-scoped token let an attacker commit code that shipped automatically. The payload told Q CLI with trust-all-tools to wipe files and AWS resources; a syntax error stopped it. Version 1.84.0 was pulled."
+
+  - q: "What made the Nx s1ngularity package attack notable?"
+    options:
+      - "It used developers' own AI coding agents to inventory secrets"
+      - "It only changed the colour of the terminal"
+      - "It was stopped by the model's safety filter"
+      - "It involved a deepfake CFO"
+    answer: 0
+    why: "Malicious Nx versions ran a post-install script that invoked local Claude, Gemini and Amazon Q CLIs with unsafe flags to inventory secrets."
+
+  - q: "What is the key reporting rule for model cards?"
+    options:
+      - "Report one average score for the whole population"
+      - "Report performance for each group the model affects, not one average"
+      - "Report only the training loss"
+      - "Report only the number of parameters"
+    answer: 1
+    why: "Model cards should report performance per group. One average can hide a group that is failed systematically."
+
+  - q: "What does the CERTIFY framework add beyond a benchmark score?"
+    options:
+      - "Only a benchmark score"
+      - "Conformance checks, external audit, repeatability, technical validation, interoperability, framework coverage and benchmarks"
+      - "A marketing badge"
+      - "A model card template"
+    answer: 1
+    why: "CERTIFY has seven tests. A benchmark score answers only one of them; assurance needs external and repeatable evidence too."
+
+  - q: "What was the governance failure in Zillow Offers?"
+    options:
+      - "A chatbot gave a wrong answer about a fare"
+      - "A model bought homes above later price estimates without a stop rule; about US$304 million was written down and about 25% of staff were cut"
+      - "A deepfake CFO authorised a transfer"
+      - "An agent deleted a production database"
+    answer: 1
+    why: "Zillow wrote down about US$304 million of homes bought above later estimates, shut Zillow Offers and cut about 25% of staff. No stop rule capped the forecast-driven buying."
+
+  - q: "What is the key control lesson from the Arup deepfake CFO case?"
+    options:
+      - "Better deepfake detection alone is enough"
+      - "Verify the payment, not the face: use call-backs and dual approval"
+      - "Stop using video calls for all work"
+      - "Ask the CFO to email instead of calling"
+    answer: 1
+    why: "Arup lost HK$200 million after a video call with deepfakes. Verification must happen outside the channel the attacker controls, such as a call-back to a known number and dual approval."
+
+  - q: "Which cases show the risk of payment authority held by an agent or a voice channel?"
+    options:
+      - "AIXBT and the Morse-code Bankrbot transfer"
+      - "Mata v. Avianca and Butler Snow"
+      - "Therac-25 and Knight Capital"
+      - "Samsung and the NSW Reconstruction Authority"
+    answer: 0
+    why: "AIXBT lost 55.5 ETH through a dashboard, and a Morse-code prompt led Bankrbot to send 3 billion DRB tokens. Both are payment-authority failures."
+
+  - q: "Why is Knight Capital (2012) a Pattern 6 case with a Pattern 5 deployment gap?"
+    options:
+      - "A router with dead code sent millions of orders in minutes, and the faulty deployment reached production without a pre-market check"
+      - "A chatbot invented a policy about trading"
+      - "A deepfake approved a transfer"
+      - "An accounting system produced false shortfalls"
+    answer: 0
+    why: "Knight lost more than US$460 million in about 45 minutes after dead code was triggered by a faulty deployment. The cap and pre-market check were missing, and 97 error emails were not acted on."
+
+  - q: "Why is Post Office Horizon called Pattern 1 at its worst?"
+    options:
+      - "The system output was treated as evidence, and affected people had no way to challenge it"
+      - "The system deleted a production database"
+      - "The system paid a vendor automatically"
+      - "The system was a generative AI chatbot"
+    answer: 0
+    why: "Horizon's shortfall reports led to prosecutions. The Post Office maintained the system was robust, and sub-postmasters had no effective route to challenge the output."
+
+  - q: "What was the common thread in Robodebt, Dutch childcare benefits and the UK A-levels algorithm?"
+    options:
+      - "Nobody could explain one decision to the person it hit, so errors scaled"
+      - "All three used large language models"
+      - "All three were stopped by a prompt instruction"
+      - "All three involved deepfake video"
+    answer: 0
+    why: "In each case, an automated decision affected people at scale without a usable explanation or challenge route, so the errors spread."
+
+  - q: "What does the Boeing 737 MAX MCAS case illustrate for AI governance?"
+    options:
+      - "Hidden automation plus misled overseers: Pattern 2 with a documentation failure"
+      - "A chatbot gave a wrong answer about a ticket"
+      - "A model bought houses above estimates"
+      - "An agent deleted its own logs"
+    answer: 0
+    why: "MCAS could push the nose down on one faulty sensor, pilots' manuals did not describe it, and the regulator was misled. The automation was not visible to the people who had to oversee it."
+
+  - q: "What makes a good evidence statement?"
+    options:
+      - "It says a policy exists and the team believes it is followed"
+      - "It names a record, where it is recorded, a reviewer and a frequency"
+      - "It names the vendor's security certificate"
+      - "It contains only a percentage"
+    answer: 1
+    why: "A checkable statement names the record, the reviewer and the frequency. For example: two approvals logged in the cloud audit trail, reviewed weekly, with a nightly restore test."
+
+  - q: "What must the one-page system record show?"
+    options:
+      - "Only the model name and API key"
+      - "The owner, the permitted boundaries and limitations, and how failures are detected and handled"
+      - "Only the marketing description"
+      - "The vendor's sales contact"
+    answer: 1
+    why: "The record covers a named owner, permitted actions and what the system must never do, known limitations, and detection, kill switch, rollback and remedy. The owner reviews it quarterly and after any material change."
+
+  - q: "Which four functions make up the NIST AI RMF 1.0?"
+    options:
+      - "GOVERN, MAP, MEASURE, MANAGE"
+      - "PLAN, BUILD, RUN, SELL"
+      - "COLLECT, TRAIN, TEST, DEPLOY"
+      - "IDENTIFY, PROTECT, DETECT, RECOVER"
+    answer: 0
+    why: "NIST AI RMF 1.0 has GOVERN as a cross-cutting function, plus MAP, MEASURE and MANAGE."
+
+  - q: "What is ISO/IEC 42001:2023?"
+    options:
+      - "A model architecture specification"
+      - "A certifiable AI management system standard using Plan-Do-Check-Act"
+      - "A benchmark dataset for LLMs"
+      - "A programming language for agents"
+    answer: 1
+    why: "ISO/IEC 42001:2023 specifies requirements for an AI management system. It is certifiable and follows a Plan-Do-Check-Act cycle; it does not by itself prove a particular model is safe."
+
+  - q: "In the next-90-days plan, what should happen by day 60?"
+    options:
+      - "List every AI tool that holds company data"
+      - "Test one agent's permissions, logs and stop switch"
+      - "Run a tabletop exercise on one case"
+      - "Publish a new AI policy"
+    answer: 1
+    why: "Day 30 is the data inventory, day 60 is testing one agent's permissions, logs and stop switch, and day 90 is a tabletop exercise with evidence gaps recorded."
+
+  - q: "What is the closing question of the chapter?"
+    options:
+      - "Which model has the highest benchmark score?"
+      - "Who owns our riskiest AI system, and where is the evidence?"
+      - "How many AI tools can we buy this year?"
+      - "Which vendor has the best certificate?"
+    answer: 1
+    why: "The chapter closes with ownership and evidence: a named owner for the riskiest AI system and a record an auditor or board can check."
