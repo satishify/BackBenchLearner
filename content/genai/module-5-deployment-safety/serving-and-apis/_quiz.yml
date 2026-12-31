@@ -1,46 +1,298 @@
-title: "5.2 Model Serving & API Development"
+title: "5.2 REST APIs with FastAPI: Real-Time vs. Batch Inference"
 questions:
-  - q: What do model APIs typically accept in a request?
+  - q: "What is the main difference between training and inference workloads?"
     options:
-      - Only a binary model checkpoint with no parameters
-      - Model name, messages/prompt, generation parameters, and auth
-      - A raw GPU device ID with no prompt text
-      - Unauthenticated free-form shell commands
+      - "Training optimises latency and uses only a forward pass; inference optimises throughput and updates weights"
+      - "Training optimises throughput and uses forward and backward passes; inference optimises latency and uses a forward pass on fixed weights"
+      - "Both optimise throughput and update weights on every request"
+      - "Inference runs only on a schedule and never talks to customers"
     answer: 1
-    why: Typical requests include model name, messages or prompt, parameters like temperature/max tokens, and an auth token or API key.
+    why: "Training maximises data processed and updates weights with a backward pass. Inference answers individual requests within a latency limit using a forward pass on fixed weights."
 
-  - q: Which production practice belongs with model API usage?
+  - q: "Why is a model API different from a typical web API?"
     options:
-      - Log full API keys and secrets for easier debugging
-      - Never set timeouts so requests can run forever
-      - Retry transient errors, set timeouts/fallbacks, and track token cost
-      - Disable all retries so every blip fails hard
+      - "It spends most time waiting on a database lookup"
+      - "It uses no memory beyond the request body"
+      - "It holds model weights in memory and runs heavy matrix maths on every request"
+      - "It can only run on CPUs, never GPUs"
     answer: 2
-    why: Production guidance covers retries, timeouts, fallback models, cost tracking, and avoiding secret/sensitive logging.
+    why: "A typical web API is mostly I/O bound. A model API is compute and memory bound: weights stay in memory and every request does heavy maths."
 
-  - q: In the beginner Python experimentation stack, what is `pytest` mainly for?
+  - q: "In card fraud scoring, who most directly pays for a false positive?"
     options:
-      - Plotting confusion matrices
-      - Making HTTP calls to model APIs
-      - Repeatable quality checks and tests
-      - Storing vector embeddings only
-    answer: 2
-    why: The lesson lists pytest for repeatable checks; requests for API calls, pandas for tables, jupyter for quick experiments.
-
-  - q: In the sklearn mini-flow, what comes after splitting train/test data?
-    options:
-      - Immediately deploy to production without evaluation
-      - Scale features when required, then train and evaluate
-      - Delete the test set so metrics cannot leak
-      - Skip the model and only print the dataset size
-    answer: 1
-    why: The flow is load -> split -> scale when needed -> train baseline -> evaluate with metrics like precision, recall, and F1.
-
-  - q: What should a solid automation workflow include for safe retries?
-    options:
-      - Idempotency, timeouts/fallbacks, audit logs, and a manual override path
-      - Infinite loops with no timeouts
-      - Silent failure with no logging
-      - Automatic destructive actions with no approval option
+      - "The customer, who may be declined at the till or stranded abroad"
+      - "Only the merchant, through a chargeback"
+      - "The model vendor"
+      - "Nobody; false positives have no cost"
     answer: 0
-    why: Core design points are idempotent retries, timeout/fallback handling, audit logging, and a manual override path for failures.
+    why: "A false positive declines a genuine payment. The customer is embarrassed at the till and may be stranded abroad, especially travellers or people with thin credit histories."
+
+  - q: "A client sends a transaction with amount -5. Which status code should the API return, and what should the client do?"
+    options:
+      - "503; retry later with backoff"
+      - "429; wait and retry"
+      - "422; fix the request, because retrying the same input will fail again"
+      - "202; poll a job status URL"
+    answer: 2
+    why: "422 means validation failed. The input is invalid, so retrying the same request will not help; the client must fix it."
+
+  - q: "A retrained fraud model needs a new input field that old mobile apps do not send yet. What is the recommended approach?"
+    options:
+      - "Make the new field required in v1"
+      - "Fill a silent default whenever the field is missing"
+      - "Add a v2 endpoint with the new field and keep v1 running until a stated deprecation date"
+      - "Change the endpoint without versioning and hope clients update"
+    answer: 2
+    why: "Requiring the field breaks old apps with 422 errors. A silent default changes predictions for exactly those users. A v2 endpoint gives clients a migration window."
+
+  - q: "Why does the response schema include a decision with the value `review`?"
+    options:
+      - "It is a synonym for decline"
+      - "It is a deliberate escape hatch to a human when the model is unsure or fails"
+      - "It removes the need for reason codes"
+      - "It means the request failed validation"
+    answer: 1
+    why: "`review` is a third option between approve and decline, giving uncertain or failed cases a path to a person."
+
+  - q: "What is the async rule for a FastAPI ML endpoint?"
+    options:
+      - "Run model.predict directly inside async def"
+      - "Write a waiting database call as a plain def and a model call as async def"
+      - "Use async def for waiting steps, and a plain def or threadpool for model computation"
+      - "Never await anything in FastAPI"
+    answer: 2
+    why: "Async helps while waiting on I/O. Model maths is blocking work, so it should run in a plain def or threadpool to keep the event loop free."
+
+  - q: "Why load the model in a lifespan startup hook instead of on each request or at import time?"
+    options:
+      - "It loads the model on every request"
+      - "It hides model loading at import time"
+      - "It loads the model once with a fixed version and makes startup and shutdown explicit and testable"
+      - "It automatically validates request fields"
+    answer: 2
+    why: "Per-request loading is too slow. Import-time loading hides failures. The lifespan hook loads once, fixes the version in one place, and has clear shutdown behaviour."
+
+  - q: "What does `Depends(get_model)` do in a FastAPI endpoint?"
+    options:
+      - "It removes the need for authentication"
+      - "It calls get_model before predict and passes the result, so tests can plug in a fake model"
+      - "It runs the model on the event loop"
+      - "It forces every caller to share one API key"
+    answer: 1
+    why: "Dependency injection asks FastAPI to resolve the dependency first. That allows a fake model in tests, a new model for 5% of traffic, or different caller checks without changing the endpoint."
+
+  - q: "Which set of API choices most directly addresses the failures in the Dutch childcare benefits scandal?"
+    options:
+      - "Collect more fields to improve accuracy and return only a score"
+      - "Minimise fields with a stated purpose, return reason codes, and log model version and request ID with personal data masked"
+      - "Delete audit logs and rely on reviewer judgement"
+      - "Store nationality in the model input so fairness can be measured"
+    answer: 1
+    why: "The case combined a sensitive input, an unexplained score, and no traceable record. The API answers are minimisation, explanation, and masked logging."
+
+  - q: "What is the right way to handle a sensitive attribute needed for fairness audits?"
+    options:
+      - "Delete every sensitive attribute and skip audits"
+      - "Put sensitive attributes in the model input so audits are easy"
+      - "Keep sensitive attributes out of the model input, store them separately under access control, and join only for fairness audits"
+      - "Use postcode as a replacement for nationality"
+    answer: 2
+    why: "Deleting the field does not remove proxies. To audit group outcomes, the attribute must exist somewhere, kept separate from model inputs and protected by access control."
+
+  - q: "In a 100 ms fraud-scoring budget, which part often costs more than running the model?"
+    options:
+      - "The model forward pass always takes most of the time"
+      - "Network and TLS always dominate"
+      - "Feature lookup and preprocessing often cost more than the model, so optimise them first"
+      - "Pydantic validation usually exceeds 50 ms"
+    answer: 2
+    why: "Fetching features and preparing inputs often outweigh the model forward pass. The illustrative budget shows those steps as the biggest reducible costs."
+
+  - q: "Why should latency targets, timeouts, and fallbacks be set for P99 rather than the average?"
+    options:
+      - "P50 is where half of requests are faster"
+      - "P99 covers the slowest 1% that causes timeouts, and tails add up across services"
+      - "The average smooths spikes and is always more conservative"
+      - "Only the maximum matters"
+    answer: 1
+    why: "The tail produces the timeouts and unhappy users. Tails also compound: ten services that are slow 1% of the time give roughly 10% of page loads hitting a slow call."
+
+  - q: "What must you do after quantising a model to INT8?"
+    options:
+      - "Re-run evaluation, including per-group results, because predictions can change slightly"
+      - "Skip evaluation, because quantisation never changes predictions"
+      - "Double the memory allocation"
+      - "Remove fairness checks"
+    answer: 0
+    why: "Quantisation saves memory and speeds inference but can shift predictions. Re-evaluate, including per-group results, before shipping it."
+
+  - q: "What is the trade-off of dynamic micro-batching?"
+    options:
+      - "It removes all waiting from every request"
+      - "It groups requests into one forward pass, while each request may wait up to the maximum wait limit"
+      - "It runs each request independently on a CPU thread"
+      - "It stores predictions in Redis for a day"
+    answer: 1
+    why: "Micro-batching raises throughput by sharing one forward pass, at the cost of a short wait while the batch fills."
+
+  - q: "When using a dedicated serving engine such as Triton or vLLM, what role does FastAPI usually keep?"
+    options:
+      - "No role; the engine takes over everything"
+      - "It stays in front owning the contract, validation, auth, and logging, with the engine behind it over gRPC"
+      - "It replaces all monitoring"
+      - "It only schedules nightly batch jobs"
+    answer: 1
+    why: "FastAPI remains the interface layer and safeguard boundary. The engine provides optimised compute behind it."
+
+  - q: "Which combination reduces cold-start problems for a latency-critical endpoint?"
+    options:
+      - "Scale to zero and download weights at startup"
+      - "Keep no warm replicas and rely on retries"
+      - "Keep a warm minimum of replicas, bake weights into the image, and use a readiness probe"
+      - "Turn off readiness probes so traffic arrives sooner"
+    answer: 2
+    why: "Warm replicas avoid new starts, baked images avoid downloads, and readiness probes keep traffic away until the model is loaded."
+
+  - q: "What is the serving lesson from Moffatt v. Air Canada for real-time APIs?"
+    options:
+      - "A chatbot is a separate legal entity, so the API team is not responsible"
+      - "A fallback model only runs under load, so it does not need evaluation"
+      - "Outputs are the organisation's statements; fallback models need evaluation, timeout defaults must be explicit, and policy answers need grounding and human hand-off"
+      - "Timeouts should return a raw stack trace so callers understand the failure"
+    answer: 2
+    why: "The tribunal held the airline responsible for its chatbot. Real-time output belongs to the organisation, so failure paths and fallback models must be designed and evaluated."
+
+  - q: "Why can batch inference be cheaper than real-time serving?"
+    options:
+      - "Real-time is cheaper because it keeps servers busy all night"
+      - "Batch can run flat out and shut down, often on cheaper spot capacity, with savings largest when traffic is spiky or results are reused"
+      - "Batch always costs more because it cannot use spot capacity"
+      - "Real-time and batch cost the same regardless of traffic pattern"
+    answer: 1
+    why: "Real-time pays for peak capacity all day. Batch pays for work actually done and can use interruptible capacity."
+
+  - q: "Which pattern correctly implements an asynchronous batch job API?"
+    options:
+      - "POST the job, wait for scoring to finish, and return 200"
+      - "Run the job with BackgroundTasks inside the API so it survives restarts"
+      - "POST returns 202 with job_id and status_url; queue workers score in chunks; the client checks status or receives a webhook"
+      - "Return 202 and never expose a way to check status"
+    answer: 2
+    why: "The 202 pattern accepts the job quickly, hands it to queue workers, and exposes a status endpoint or webhook. BackgroundTasks inside the API is lost on restart."
+
+  - q: "A 10-hour batch job fails at hour 9. Which design lets it resume safely?"
+    options:
+      - "Chunk the input, checkpoint completed chunks, and make output idempotent for the same input and model version"
+      - "Write all results only at the end and restart from zero"
+      - "Change the model version on every retry"
+      - "Use BackgroundTasks inside the API"
+    answer: 0
+    why: "Chunks written as they finish plus checkpoints let a rerun skip completed work. Idempotent output makes reruns safe."
+
+  - q: "What problem does a feature store solve?"
+    options:
+      - "It stores model weights next to the database"
+      - "It computes features once and serves offline history and online latest values, reducing training-serving skew"
+      - "It replaces authentication for batch jobs"
+      - "It guarantees there is no data drift"
+    answer: 1
+    why: "Training, batch jobs, and live serving need the same feature definitions. A feature store keeps offline and online values consistent."
+
+  - q: "In the population-health algorithm case, what was the core cause of the bias?"
+    options:
+      - "The model was trained to predict healthcare cost as a proxy for health need, and historical spending was unequal"
+      - "The model was trained directly on race"
+      - "The model used too few patients"
+      - "The model was not served in real time"
+    answer: 0
+    why: "Cost was used as a stand-in for need. Less had been spent on Black patients with the same needs, so the model judged them healthier."
+
+  - q: "Which set of safeguards best addresses purpose creep of a batch output table?"
+    options:
+      - "Open access to the table and no documentation"
+      - "Access control per team, a model card stating unsuitable uses, lineage to downstream consumers, and owner review of new uses"
+      - "Delete the table every night"
+      - "Only monitor service uptime"
+    answer: 1
+    why: "Access control and lineage make reuse visible; the model card and review step make new uses an explicit decision."
+
+  - q: "A nightly batch scores users and stores results in Redis for a fast API. A customer signs up this morning. What should the API design decide explicitly?"
+    options:
+      - "Nothing; a missing key can crash the request"
+      - "What to return when no stored score exists, such as a default, a live light model, or 'no score yet'"
+      - "Precompute scores for future customers"
+      - "Always call the full expensive model for every request"
+    answer: 1
+    why: "Precompute-and-look-up must handle the missing-score case deliberately. Crashing or silently guessing is a failure of the contract."
+
+  - q: "Which statement correctly compares HTTP request/response with event streaming?"
+    options:
+      - "In HTTP the caller waits; in event streaming events are logged and can be replayed, with spikes absorbed by the log"
+      - "In event streaming the caller waits on every request"
+      - "HTTP can replay past calls after they finish"
+      - "Event streaming has no audit trail"
+    answer: 0
+    why: "HTTP blocks the caller and loses the chance to replay. An event log decouples producer and consumer and keeps an ordered record."
+
+  - q: "What is the main risk of an LLM semantic cache?"
+    options:
+      - "It always makes answers slower"
+      - "A cached answer written for one user, with account details, could be served to another user who asked a similar question"
+      - "It removes the need for authentication"
+      - "It cannot save any money"
+    answer: 1
+    why: "Similar questions can have different answers depending on who is asking. Personal and account-specific answers must never be shared through a cache."
+
+  - q: "Which sequence tests a new model with increasing impact on users?"
+    options:
+      - "Canary, then shadow, then A/B"
+      - "Shadow (log the new model's answers, return the old model's), canary (small share), A/B (measured outcomes)"
+      - "A/B, then canary, then shadow"
+      - "Release to everyone, then compare complaints"
+    answer: 1
+    why: "Shadow has no user impact, canary exposes a small share, and A/B measures outcomes. Shadow is also useful for comparing per-group decline rates before anyone is affected."
+
+  - q: "Which statement correctly distinguishes data drift from concept drift?"
+    options:
+      - "Data drift means inputs change; concept drift means the relationship between inputs and outcomes changes"
+      - "Data drift means accuracy falls; concept drift means latency rises"
+      - "Data drift happens only in batch; concept drift only in real-time"
+      - "They are the same thing"
+    answer: 0
+    why: "Data drift is a change in inputs. Concept drift is a change in what the inputs mean, so accuracy can fall even when inputs look normal."
+
+  - q: "Why should prediction metrics avoid a user_id label?"
+    options:
+      - "It makes metrics faster"
+      - "It is required for fairness audits"
+      - "High-cardinality labels overload the metrics system and create a privacy risk"
+      - "Prometheus does not support string labels"
+    answer: 2
+    why: "Every unique user ID creates a new time series, which is expensive and exposes personal identifiers in monitoring."
+
+  - q: "Which addition improves rollback beyond rolling back on error rate or P99 latency?"
+    options:
+      - "Roll back only when a customer calls support"
+      - "Trigger rollback or page the model owner when one customer group's decline rate jumps"
+      - "Delete the previous model artefact after deploy"
+      - "Roll back only after a full redeploy"
+    answer: 1
+    why: "A model can be technically healthy while making harmful decisions. Monitoring per-group decline rates adds a behaviour trigger, and keeping the previous artefact makes rollback fast."
+
+  - q: "What is the main lesson from Zillow Offers for operating models that make automatic decisions?"
+    options:
+      - "Home-price models never work"
+      - "Feedback loops can be slower than the rate of automated decisions, so early signals and an owner with authority to pause matter"
+      - "Only service uptime needs monitoring"
+      - "Any alert chart is enough to prevent losses"
+    answer: 1
+    why: "Sale prices arrived months later while the model kept buying. Early signals and a named owner able to pause the model were needed to break the loop."
+
+  - q: "Which item belongs in the pre-launch checklist for behaviour under failure?"
+    options:
+      - "The timeout default is explicit in the contract and the fallback model was evaluated like the main model"
+      - "The model card lists only accuracy on the training set"
+      - "Personal data is logged unmasked for quicker debugging"
+      - "Only overall error rates are measured, not per group"
+    answer: 0
+    why: "Failure behaviour must be explicit and tested. Fallbacks need the same evaluation as the main model, personal data must be masked, and error rates should be measured per group."

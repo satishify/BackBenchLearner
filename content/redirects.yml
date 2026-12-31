@@ -159,11 +159,11 @@
 - from: Gen AI & Agentic AI/build-skills/langchain-llamaindex-autogen-crewai.html
   to: genai/module-2-prompting-rag/session-12-agentic/langchain-llamaindex-autogen-crewai.html
 - from: Gen AI & Agentic AI/build-skills/apis-for-models.html
-  to: genai/module-5-deployment-safety/serving-and-apis/apis-for-models.html
+  to: genai/module-5-deployment-safety/serving-and-apis/why-serving-is-different.html
 - from: Gen AI & Agentic AI/build-skills/basic-python-for-experimentation.html
-  to: genai/module-5-deployment-safety/serving-and-apis/basic-python-for-experimentation.html
+  to: genai/module-5-deployment-safety/serving-and-apis/why-serving-is-different.html
 - from: Gen AI & Agentic AI/build-skills/workflow-automation-concepts.html
-  to: genai/module-5-deployment-safety/serving-and-apis/workflow-automation-concepts.html
+  to: genai/module-5-deployment-safety/serving-and-apis/batch-inference-and-job-api.html
 - from: Gen AI & Agentic AI/practical-topics/use-cases.html
   to: genai/module-5-deployment-safety/responsible-genai/use-cases.html
 - from: Gen AI & Agentic AI/practical-topics/evaluation-metrics.html

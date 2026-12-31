@@ -226,9 +226,18 @@
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/one-page-system-record-and-vendor-evidence.html</loc></url>
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-trusted-ai/from-failure-to-action.html</loc></url>
   <url><loc>https://backbenchlearner.com/quiz.html?t=genai&amp;c=module-5-deployment-safety/responsible-trusted-ai</loc></url>
-  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/apis-for-models.html</loc></url>
-  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/basic-python-for-experimentation.html</loc></url>
-  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/workflow-automation-concepts.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/why-serving-is-different.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/rest-contract-and-status-codes.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/fastapi-async-and-wiring.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/contract-as-guardrail.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/real-time-latency-and-resilience.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/responsible-failure-paths.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/batch-inference-and-job-api.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/batch-risks-and-purpose-creep.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/hybrid-and-streaming-patterns.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/operations-and-monitoring.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/drift-and-accountability.html</loc></url>
+  <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/serving-and-apis/choosing-a-serving-pattern.html</loc></url>
   <url><loc>https://backbenchlearner.com/quiz.html?t=genai&amp;c=module-5-deployment-safety/serving-and-apis</loc></url>
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/use-cases.html</loc></url>
   <url><loc>https://backbenchlearner.com/genai/module-5-deployment-safety/responsible-genai/evaluation-metrics.html</loc></url>

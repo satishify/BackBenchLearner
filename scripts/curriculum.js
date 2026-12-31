@@ -1713,31 +1713,94 @@ window.BBL.CURRICULUM = {
       {
         "id": "module-5-deployment-safety/serving-and-apis",
         "module": "module-5-deployment-safety",
-        "title": "5.2 Model Serving & API Development",
+        "title": "5.2 REST APIs with FastAPI: Real-Time vs. Batch Inference",
         "quizId": "genai/module-5-deployment-safety/serving-and-apis",
         "hasQuiz": true,
-        "minutes": 3,
+        "minutes": 81,
         "lessons": [
           {
-            "slug": "apis-for-models",
-            "hash": "module-5-deployment-safety/serving-and-apis/apis-for-models",
-            "path": "module-5-deployment-safety/serving-and-apis/apis-for-models.html",
-            "label": "APIs for Models",
-            "minutes": 1
+            "slug": "why-serving-is-different",
+            "hash": "module-5-deployment-safety/serving-and-apis/why-serving-is-different",
+            "path": "module-5-deployment-safety/serving-and-apis/why-serving-is-different.html",
+            "label": "Why Serving Is Different from Training",
+            "minutes": 7
           },
           {
-            "slug": "basic-python-for-experimentation",
-            "hash": "module-5-deployment-safety/serving-and-apis/basic-python-for-experimentation",
-            "path": "module-5-deployment-safety/serving-and-apis/basic-python-for-experimentation.html",
-            "label": "Basic Python for Experimentation",
-            "minutes": 1
+            "slug": "rest-contract-and-status-codes",
+            "hash": "module-5-deployment-safety/serving-and-apis/rest-contract-and-status-codes",
+            "path": "module-5-deployment-safety/serving-and-apis/rest-contract-and-status-codes.html",
+            "label": "The REST Contract Outlives the Model",
+            "minutes": 7
           },
           {
-            "slug": "workflow-automation-concepts",
-            "hash": "module-5-deployment-safety/serving-and-apis/workflow-automation-concepts",
-            "path": "module-5-deployment-safety/serving-and-apis/workflow-automation-concepts.html",
-            "label": "Workflow Automation Concepts",
-            "minutes": 1
+            "slug": "fastapi-async-and-wiring",
+            "hash": "module-5-deployment-safety/serving-and-apis/fastapi-async-and-wiring",
+            "path": "module-5-deployment-safety/serving-and-apis/fastapi-async-and-wiring.html",
+            "label": "FastAPI in Practice: Async, Startup, and Wiring",
+            "minutes": 7
+          },
+          {
+            "slug": "contract-as-guardrail",
+            "hash": "module-5-deployment-safety/serving-and-apis/contract-as-guardrail",
+            "path": "module-5-deployment-safety/serving-and-apis/contract-as-guardrail.html",
+            "label": "Responsible AI: The Contract as a Guardrail",
+            "minutes": 6
+          },
+          {
+            "slug": "real-time-latency-and-resilience",
+            "hash": "module-5-deployment-safety/serving-and-apis/real-time-latency-and-resilience",
+            "path": "module-5-deployment-safety/serving-and-apis/real-time-latency-and-resilience.html",
+            "label": "Real-Time Inference: Latency, Memory, and Fallbacks",
+            "minutes": 9
+          },
+          {
+            "slug": "responsible-failure-paths",
+            "hash": "module-5-deployment-safety/serving-and-apis/responsible-failure-paths",
+            "path": "module-5-deployment-safety/serving-and-apis/responsible-failure-paths.html",
+            "label": "Responsible AI: Designing the Failure Path",
+            "minutes": 7
+          },
+          {
+            "slug": "batch-inference-and-job-api",
+            "hash": "module-5-deployment-safety/serving-and-apis/batch-inference-and-job-api",
+            "path": "module-5-deployment-safety/serving-and-apis/batch-inference-and-job-api.html",
+            "label": "Batch Inference: Jobs, Contracts, and Scale",
+            "minutes": 8
+          },
+          {
+            "slug": "batch-risks-and-purpose-creep",
+            "hash": "module-5-deployment-safety/serving-and-apis/batch-risks-and-purpose-creep",
+            "path": "module-5-deployment-safety/serving-and-apis/batch-risks-and-purpose-creep.html",
+            "label": "Batch Risks: Bias and Purpose Creep",
+            "minutes": 6
+          },
+          {
+            "slug": "hybrid-and-streaming-patterns",
+            "hash": "module-5-deployment-safety/serving-and-apis/hybrid-and-streaming-patterns",
+            "path": "module-5-deployment-safety/serving-and-apis/hybrid-and-streaming-patterns.html",
+            "label": "Hybrid and Streaming Patterns",
+            "minutes": 7
+          },
+          {
+            "slug": "operations-and-monitoring",
+            "hash": "module-5-deployment-safety/serving-and-apis/operations-and-monitoring",
+            "path": "module-5-deployment-safety/serving-and-apis/operations-and-monitoring.html",
+            "label": "Operating What You Serve: Monitoring and Scaling",
+            "minutes": 6
+          },
+          {
+            "slug": "drift-and-accountability",
+            "hash": "module-5-deployment-safety/serving-and-apis/drift-and-accountability",
+            "path": "module-5-deployment-safety/serving-and-apis/drift-and-accountability.html",
+            "label": "Responsible AI: Drift, Alerts, and Accountability",
+            "minutes": 5
+          },
+          {
+            "slug": "choosing-a-serving-pattern",
+            "hash": "module-5-deployment-safety/serving-and-apis/choosing-a-serving-pattern",
+            "path": "module-5-deployment-safety/serving-and-apis/choosing-a-serving-pattern.html",
+            "label": "Choosing a Serving Pattern: Six Questions and a Checklist",
+            "minutes": 6
           }
         ]
       },

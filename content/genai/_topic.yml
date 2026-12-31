@@ -76,7 +76,7 @@ modules:
       - id: responsible-trusted-ai
         title: "5.1 Responsible & Trusted AI Essentials"
       - id: serving-and-apis
-        title: "5.2 Model Serving & API Development"
+        title: "5.2 REST APIs with FastAPI: Real-Time vs. Batch Inference"
       - id: responsible-genai
         title: "5.3 Responsible and Trusted GenAI"
       - id: capstone
